@@ -1,40 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light"><meta name="book-content-sha256" content="989abeaa422df27b3593b6265979f0313828d8b853a3eef09071242a341963b9"><title>Q-learning from Bellman equations to stable function approximation · CS224R</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="book-content-sha256" content="989abeaa422df27b3593b6265979f0313828d8b853a3eef09071242a341963b9"><title>Q-learning：从 Bellman equation（贝尔曼方程）到稳定的 function approximation（函数逼近） · CS224R</title>
 <link rel="stylesheet" href="assets/book.css"><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
 <script defer src="assets/mathjax-tex-svg.js"></script><script defer src="assets/book.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><a class="brand" href="index.html">CS224R · Spring 2025</a><nav class="course-nav" aria-label="Book"><a href="index.html">Lectures</a><a href="source-map.html">Source map</a><a href="references.html">References</a><a href="numerical-lab.html">Numerical lab</a></nav></header>
-<div class="layout"><aside class="toc" id="chapter-toc" aria-label="On this page"><h2>On this page</h2></aside><main id="main">
-<div class="reading-tools" aria-label="Reading controls"><button id="theme-toggle" aria-pressed="false">Light theme</button><button id="text-toggle" aria-pressed="false">Larger text</button><button id="solutions-toggle" aria-pressed="false">Expand solutions</button><button id="print-page">Print with solutions</button></div>
-<article id="chapter-content"><!-- BOOK-CONTENT-START --><h1>Q-learning from Bellman equations to stable function approximation</h1>
-<p class="lead">Q-learning replaces an explicit policy search with a value-estimation problem: learn how good each action is, then act greedily. The elegant tabular fixed point becomes unstable when a neural network supplies both predictions and moving targets. The practical machinery—semi-gradients, target networks, replay, robust losses, and double estimators—is a coordinated response to that feedback loop.</p>
-<p>Our running environment is a deterministic \(3\times3\) grid. State \(s=(i,j)\) is a cell; actions move up, down, left, right, or stay. Reaching the top-right goal yields \(+1\) and terminates; entering the center lava cell yields \(-1\) and terminates; other transitions yield zero. The discount is \(\gamma=0.9\). Boundary moves leave the agent in place. This tiny model lets us compute the exact quantities that a neural critic later approximates.</p>
-<p class="source-note">Based on the <a href="https://www.youtube.com/watch?v=07MQNMcxhZU">CS224R Q-learning tutorial</a> and its official tutorial slides: MDP notation, tabular fitted Q iteration, parametric critics, TD/Monte Carlo tradeoffs, semi-gradients, target networks, replay, and overestimation. The executable grid, contraction check, double-estimator calculation, and exercises are original teaching constructions. The recording ends during the ensemble discussion; DQN and SAC walkthrough slides are not presented as recorded instruction.</p>
-<p>The notation and terminal convention remain fixed throughout every calculation below.</p>
+<body><a class="skip" href="#main">跳至正文</a>
+<header class="site-header"><a class="brand" href="index.html">CS224R · 2025 年春季</a><nav class="course-nav" aria-label="全书导航"><a href="index.html">课程目录</a><a href="source-map.html">来源对照表</a><a href="references.html">参考文献</a><a href="numerical-lab.html">数值实验</a></nav></header>
+<div class="layout"><aside class="toc" id="chapter-toc" aria-label="本讲目录"><h2>本讲目录</h2></aside><main id="main">
+<div class="reading-tools" aria-label="阅读设置"><button id="theme-toggle" aria-pressed="false">浅色主题</button><button id="text-toggle" aria-pressed="false">放大字号</button><button id="solutions-toggle" aria-pressed="false">展开解答</button><button id="print-page">打印正文与解答</button></div>
+<article id="chapter-content"><!-- BOOK-CONTENT-START --><h1>Q-learning：从 Bellman equation（贝尔曼方程）到稳定的 function approximation（函数逼近）</h1>
+<p class="lead">Q-learning（Q 学习）先估计各个 action（动作）的 value（价值），再按贪心规则行动，无需显式搜索 policy（策略）。tabular method（表格法）的 fixed point（固定点）简洁，但同一个神经网络同时提供预测和动态目标时，训练可能不稳定。semi-gradient（半梯度）、target network（目标网络）、experience replay（经验回放）、鲁棒损失和双估计器都在处理这一反馈回路。</p>
+<p>贯穿本章的是一个确定性的 \(3\times3\) 网格。state（状态） \(s=(i,j)\) 表示一个格子，action 是上、下、左、右或原地不动。到达右上角目标，奖励为 \(+1\) 并终止。进入中央熔岩格，奖励为 \(-1\) 并终止。其余 transition（转移）的奖励为零。discount factor（折扣因子）为 \(\gamma=0.9\)。撞到边界时留在原地。通过这个小模型可以精确计算后面神经网络评论家要逼近的量。</p>
+<p class="source-note">本章基于 <a href="https://www.youtube.com/watch?v=07MQNMcxhZU">CS224R Q-learning 辅导课</a>及其官方幻灯片，涵盖 MDP 记法、表格式 fitted Q iteration（拟合 Q 迭代）、参数化评论家、temporal difference（时序差分）与 Monte Carlo（蒙特卡洛）的取舍、semi-gradient、target network、回放及高估。可运行网格、contraction（压缩映射）验证、双估计器计算和习题为本笔记补充的教学内容。录像在集成方法讲解过程中结束，幻灯片上余下的 DQN 和 SAC 演示未在本章当作录制内容讲授。</p>
+<p>下面所有计算都沿用同一套记号与终止约定。</p>
 
-<h2 id="mdp">Values condition future return on different information <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=59s">0:59</a></h2>
-<p>An infinite-horizon Markov decision process has state space \(\mathcal S\), action space \(\mathcal A\), transition law \(P(s'\mid s,a)\), reward \(r(s,a,s')\), start distribution \(\rho_0\), and \(0\leq\gamma&lt;1\). A policy \(\pi(a\mid s)\) induces return \(G_t=\sum_{k=0}^{\infty}\gamma^kR_{t+k}\). Define</p>
+<h2 id="mdp">不同 value 函数使用不同信息估计后续 return <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=59s">0:59</a></h2>
+<p>无限时域 Markov decision process（马尔可夫决策过程）包含 state space（状态空间） \(\mathcal S\)、action space（动作空间） \(\mathcal A\)、transition 规律 \(P(s'\mid s,a)\)、reward（奖励） \(r(s,a,s')\)、起始分布 \(\rho_0\)，并满足 \(0\leq\gamma&lt;1\)。policy \(\pi(a\mid s)\) 诱导 return（回报） \(G_t=\sum_{k=0}^{\infty}\gamma^kR_{t+k}\)。相关定义如下。</p>
 \[
 V^\pi(s)=\mathbb E_\pi[G_t\mid S_t=s],\qquad
 Q^\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a].
 \]
-<p>The state value averages the first action under \(\pi\): \(V^\pi(s)=\sum_a\pi(a\mid s)Q^\pi(s,a)\). The advantage \(A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)\) measures an action relative to that policy's average at the state. Therefore \(\sum_a\pi(a\mid s)A^\pi(s,a)=0\). Under a deterministic greedy optimal policy, selected optimal actions have zero advantage; nonselected optimal ties may also have zero advantage, so zero does not imply unique selection.</p>
-<p>A finite-horizon problem can use time-indexed values \(Q_t\). The tutorial suppresses time for a stationary grid and uses discounting. Distinguishing these formulations prevents a common error: a stationary table need not represent remaining-time effects in a short episodic task.</p>
+<p>state value（状态价值）按 \(\pi\) 对第一个 action 取平均，即 \(V^\pi(s)=\sum_a\pi(a\mid s)Q^\pi(s,a)\)。advantage（优势） \(A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)\) 衡量某 action 相对于 policy 在该 state 下平均 value 的差异，因此 \(\sum_a\pi(a\mid s)A^\pi(s,a)=0\)。在确定性的最优贪心 policy 下，选中的最优 action advantage 为零。未选中的并列最优 action 也可能有零 advantage，所以零 advantage 可以对应多个 action。</p>
+<p>有限时域问题可以使用带时间下标的 value \(Q_t\)。辅导课使用折扣，并在平稳网格中省略时间。区分这两种形式可以避免一个常见错误：平稳 value 表未必能表达短回合中剩余时间的影响。</p>
 
-<h2 id="bellman">The Bellman optimality operator propagates terminal information <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=286s">4:46</a></h2>
-<p>The optimal action value is the fixed point of</p>
+<h2 id="bellman">Bellman optimality operator（贝尔曼最优算子）传播 terminal state（终止状态）的信息 <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=286s">4:46</a></h2>
+<p>最优 action value（动作价值）是下列算子的 fixed point。</p>
 \[
 (\mathcal TQ)(s,a)=\sum_{s'}P(s'\mid s,a)\left[r(s,a,s')+\gamma(1-d(s'))\max_{a'}Q(s',a')\right],
 \]
-<p>where \(d(s')\in\{0,1\}\) marks termination. The factor \(1-d\) prevents bootstrapping beyond a terminal state. Value iteration initializes \(Q_0\), then repeatedly computes \(Q_{k+1}=\mathcal TQ_k\). With bounded rewards, finite actions, and \(\gamma&lt;1\), \(\mathcal T\) is a contraction in the sup norm:</p>
+<p>其中 \(d(s')\in\{0,1\}\) 标记终止。因子 \(1-d\) 阻止在 terminal state 之后继续 bootstrapping（自举）。value iteration（价值迭代）将 \(Q_0\) 初始化后，反复计算 \(Q_{k+1}=\mathcal TQ_k\)。reward 有界、action 有限且 \(\gamma&lt;1\) 时，\(\mathcal T\) 在 sup norm（上确界范数）下为 contraction。</p>
 \[
 \|\mathcal TQ-\mathcal T\widetilde Q\|_\infty\leq\gamma\|Q-\widetilde Q\|_\infty.
 \]
-<p>The proof uses \(|\max_a x_a-max_a y_a|\leq\max_a|x_a-y_a|\), expectation preserving the bound, and the factor \(\gamma\). Banach's fixed-point theorem then gives a unique \(Q^\star\) and geometric convergence in the exact tabular setting. This argument does not automatically extend to nonlinear function approximation with sampled updates.</p>
-<p>Starting from zero in the grid, the first backup assigns values to actions entering goal or lava. Later backups propagate discounted information farther away. The greedy policy \(\pi^\star(s)\in\arg\max_aQ^\star(s,a)\) takes a shortest safe route. If two routes have equal discounted return, the argmax is a set; deterministic code needs a tie-breaking rule.</p>
+<p>证明用到 \(|\max_a x_a-max_a y_a|\leq\max_a|x_a-y_a|\)、取期望后仍成立的界，以及因子 \(\gamma\)。巴拿赫不动点定理随后给出唯一的 \(Q^\star\)，并证明表格精确更新按几何速度收敛。非线性 function approximation 及抽样更新需要另行分析。</p>
+<p>在网格中从零开始，第一次更新为进入目标或熔岩的 action 赋值。后续更新将折扣后的信息传播到更远位置。贪心 policy \(\pi^\star(s)\in\arg\max_aQ^\star(s,a)\) 走最短安全路径。若两条路线折扣 return 相等，最大值对应一组 action，确定性代码必须规定如何打破平局。</p>
 
-<h2 id="code">A complete tabular calculation is the first debugging oracle <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=421s">7:01</a></h2>
+<h2 id="code">先用完整的表格计算作调试基准 <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=421s">7:01</a></h2>
 <pre><code class="language-python">gamma = 0.9
 states = [(i, j) for i in range(3) for j in range(3)]
 actions = ((-1, 0), (1, 0), (0, -1), (0, 1), (0, 0))
@@ -65,79 +65,79 @@ for _ in range(200):
 assert abs(max(q[(2, 0), a] for a in actions) - gamma**3) &lt; 1e-10
 assert max(q[(0, 1), a] for a in actions) == 1.0
 print(max(q[(2, 0), a] for a in actions))</code></pre>
-<p>From \((2,0)\), the shortest safe path requires four transitions, with zero reward on three and reward one on the fourth, giving \(\gamma^3=0.729\). The exponent counts discounts before the rewarded transition, not the number of moves. This exact oracle catches terminal masking, coordinate, boundary, and off-by-one errors before a neural network makes them harder to see.</p>
+<p>从 \((2,0)\) 出发时，最短安全路径需要四次 transition，前三次 reward 为零，最后一次 reward 为 1，因此得到 \(\gamma^3=0.729\)。指数统计在获得 reward 之前的折扣次数。这个精确基准能在引入神经网络之前查出 terminal masking（终止掩码）、坐标、边界及下标偏一错误。</p>
 
-<h2 id="function">Function approximation replaces enumeration with generalization <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1104s">18:24</a></h2>
-<p>A table grows as \(|\mathcal S||\mathcal A|\) and gives unrelated parameters to neighboring states. A critic \(Q_\theta(s,a)\) shares parameters and can generalize, but approximation couples updates: changing one state-action value can change many others.</p>
-<p>For a small discrete action set, a network commonly maps state to a vector \((Q_\theta(s,a_1),\ldots,Q_\theta(s,a_m))\). One forward pass enumerates all actions and supports an exact discrete max. For continuous actions, a critic typically consumes both \(s,a\) and returns a scalar. Computing \(\max_aQ_\theta(s,a)\) then requires optimization, sampling, or an actor network. Substituting a few samples changes the backup and adds action-selection error.</p>
-<p>Fitted Q iteration constructs supervised targets from a frozen previous critic, fits a new function, and repeats. Online Q-learning interleaves target construction and stochastic regression. In both, the target for transition \((s,a,r,s',d)\) is</p>
+<h2 id="function">function approximation 让不同状态之间共享信息 <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1104s">18:24</a></h2>
+<p>表格以 \(|\mathcal S||\mathcal A|\) 的规模增长，并为相邻 state 分配互不关联的参数。评论家 \(Q_\theta(s,a)\) 共享参数并能泛化，但更新也随之耦合。改变一个 state – action value 可能影响许多其他 value。</p>
+<p>对小规模离散 action 集合，网络通常把 state 映射为向量 \((Q_\theta(s,a_1),\ldots,Q_\theta(s,a_m))\)。一次前向计算即可列举各 action 并求精确最大值。对于连续 action，评论家通常接收 \(s,a\) 并输出标量。此时计算 \(\max_aQ_\theta(s,a)\) 需要优化、采样或行动者网络。只用少数样本会改变更新算子，并引入 action 选择误差。</p>
+<p>fitted Q iteration 先用冻结的旧评论家构造监督目标，再拟合新函数并重复。在线 Q-learning 交替构建目标并做随机回归。两种方法对于 transition \((s,a,r,s',d)\) 的目标如下。</p>
 \[
 y=r+\gamma(1-d)\max_{a'}Q_{\bar\theta}(s',a'),\qquad
 L(\theta)=\mathbb E[(Q_\theta(s,a)-y)^2].
 \]
-<p>The bar distinguishes target parameters from trainable online parameters. Coverage matters: regression accuracy under sampled transitions does not establish accuracy at unseen actions chosen by the max.</p>
+<p>上横线区分目标参数与可训练的在线参数。训练数据需要足够覆盖。抽样 transition 上的回归准确，无法保证最大值运算所选中的未见 action 也估计准确。</p>
 
-<h2 id="returns">TD and Monte Carlo exchange bias, variance, and stitching <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1262s">21:02</a></h2>
-<p>A one-step temporal-difference target bootstraps immediately. A Monte Carlo target uses the observed complete return \(G_t\). The \(n\)-step target interpolates:</p>
+<h2 id="returns">temporal difference 与 Monte Carlo 在偏差、方差和轨迹拼接之间各有取舍 <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1262s">21:02</a></h2>
+<p>一步 temporal difference 会立即 bootstrapping。Monte Carlo 目标使用实际观测到的完整 return \(G_t\)。\(n\) 步目标介于两者之间。</p>
 \[
 G_t^{(n)}=\sum_{k=0}^{n-1}\gamma^kR_{t+k}+\gamma^n(1-d_{t+n})V_{\bar\theta}(S_{t+n}).
 \]
-<p>Short bootstrapping usually has lower sampling variance but inherits bias from an imperfect value. A complete episodic return has no bootstrap bias for the return under the behavior policy, but can have high variance and delayed learning. Calling Monte Carlo “unbiased” requires care: truncation, off-policy data, partial observability, and function-approximation optimization can reintroduce bias elsewhere.</p>
-<p>Bootstrapping enables stitching. If one trajectory reaches an intermediate state and another reaches the goal from that state, a learned value can join their evidence without observing the complete concatenated trajectory. Imitation learning only reproduces demonstrated actions and does not by itself prefer a novel recombination. Stitching is powerful when Markov state, value estimates, and data coverage are adequate; otherwise it can join incompatible histories.</p>
-<p>In the grid, an episode that stops at \((0,1)\) before the goal has Monte Carlo return zero under truncation. A critic already knowing \(V(0,1)=1\) supplies a positive TD target to its predecessor. If that critic is wrong, the same mechanism propagates the error.</p>
+<p>短时域 bootstrapping 通常采样方差较小，但会继承不准确 value 估计的偏差。完整回合 return 对 behavior policy（行为策略） return 没有 bootstrapping 偏差，但方差可能较高，且要等较久才能学习。“Monte Carlo 无偏”需要明确条件，截断、off-policy（离策略）数据、partial observability（部分可观测性）及 function approximation 优化都可能在其他环节造成偏差。</p>
+<p>bootstrapping 可以拼接 trajectory。如果一条 trajectory 到达中间 state，另一条从该 state 到目标，学到的 value 可以结合两段经验，无需观察过完整的拼接路径。单纯 imitation learning（模仿学习）只复现示范 action，不会主动偏好新的重组。state 满足马尔可夫性、value 估计准确且数据覆盖充分时，拼接很有用。条件不足时则可能把不兼容的历史接在一起。</p>
+<p>在网格中，某 episode（回合）若到达目标前在 \((0,1)\) 截断，其 Monte Carlo return 为零。已知 \(V(0,1)=1\) 的评论家可以为前一状态提供正的 temporal-difference target（时序差分目标）。如果评论家估错，同一机制也会传播错误。</p>
 
-<h2 id="targets">Semi-gradients break a destructive moving-target feedback loop <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1980s">33:00</a></h2>
-<p>If the same network appears in \(Q_\theta(s,a)\) and target \(y_\theta\), differentiating the squared Bellman error through both sides does not implement ordinary regression to a fixed label. The target can move to reduce loss without improving the desired fixed point. A semi-gradient applies stop-gradient to the target:</p>
+<h2 id="targets">semi-gradient 切断动态目标的反馈回路 <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1980s">33:00</a></h2>
+<p>如果 \(Q_\theta(s,a)\) 和目标 \(y_\theta\) 用同一个网络，对 Bellman（贝尔曼）误差平方的两端都求导，目标就不再是固定标签。目标本身的移动可以降低损失，却未必使模型接近所需的 fixed point。semi-gradient 在目标端停止梯度。</p>
 \[
 \nabla_\theta L=2\,\mathbb E[(Q_\theta(s,a)-y)\nabla_\theta Q_\theta(s,a)].
 \]
-<p>A target network \(Q_{\bar\theta}\) makes the label change more slowly. A hard update sets \(\bar\theta\gets\theta\) every \(K\) optimizer steps. A soft update uses \(\bar\theta\gets\eta\theta+(1-\eta)\bar\theta\), with small \(0&lt;\eta\leq1\). Libraries disagree about whether the symbol \(\tau\) denotes the new-weight fraction or the retention fraction; write the equation, not just the name.</p>
-<p>Gradient clipping bounds an update generated by a large TD error. The Huber loss with threshold \(\delta&gt;0\) is quadratic for \(|e|\leq\delta\) and linear outside:</p>
+<p>target network \(Q_{\bar\theta}\) 让标签变化更慢。硬更新令 \(\bar\theta\gets\theta\)，每隔 \(K\) 个优化步执行一次。软更新使用 \(\bar\theta\gets\eta\theta+(1-\eta)\bar\theta\)，其中 \(0&lt;\eta\leq1\) 较小。不同库对 \(\tau\) 表示新权重占比还是旧权重保留比例有不同约定，应写出更新等式。</p>
+<p>gradient clipping（梯度裁剪）约束大 TD error（时序差分误差）造成的更新。阈值为 \(\delta&gt;0\) 的 Huber loss（Huber 损失）在 \(|e|\leq\delta\) 时为二次函数，超出区间则为线性函数。</p>
 \[
 \ell_\delta(e)=\begin{cases}\frac12e^2,&amp;|e|\leq\delta,\\
 \delta(|e|-\frac12\delta),&amp;|e|&gt;\delta.
 \end{cases}
 \]
-<p>Huber limits the influence of outliers; clipping limits the final gradient norm. They address related but distinct parts of optimization and do not repair a systematically wrong target.</p>
+<p>Huber loss 限制离群点的影响，gradient clipping 限制最终 gradient norm（梯度范数）。两者作用于优化的不同环节，系统性的目标错误仍需另外修正。</p>
 
-<h2 id="replay">Replay changes correlation, reuse, and the training distribution <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=2403s">40:03</a></h2>
-<p>A replay buffer stores transitions \((s,a,r,s',d)\) and samples minibatches across times and episodes. This reuses expensive interaction, reduces consecutive-sample correlation, and avoids training exclusively on the latest policy. A finite buffer also defines a moving empirical distribution. FIFO eviction emphasizes recent behavior; reservoir sampling approximates uniform coverage over history; prioritized replay overweights large errors and generally requires importance corrections if an unbiased replay-distribution expectation matters.</p>
-<p>Breaking temporal correlation does not remove all dependence: transitions from the same episode share conditions, and a slowly changing policy produces clusters. Random sampling is an engineering approximation to the independent supervised batches optimizers prefer.</p>
-<p>Recurrent critics require sequences, burn-in, and hidden-state reconstruction rather than shuffled single transitions. The Markov formulation assumes the state contains sufficient history. When observations are partial, pretending each frame is a state can make two identical inputs require different values.</p>
+<h2 id="replay">回放改变相关性、数据复用和 training distribution（训练分布） <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=2403s">40:03</a></h2>
+<p>replay buffer（回放缓冲区）保存 transition \((s,a,r,s',d)\)，并跨时间和 episode 采样小批量数据。这样可以复用昂贵交互、降低连续样本相关性，也避免仅用最新 policy 的数据训练。有限缓冲区还定义了动态的经验分布。先进先出淘汰更重视近期行为。蓄水池采样近似对历史均匀取样。prioritized replay（优先经验回放）给大误差更高权重，若希望得到回放分布下的无偏期望，通常要做重要性校正。</p>
+<p>打破时间顺序仍会保留部分相关性。同一 episode 的 transition 共享条件，缓慢变化的 policy 也会产生数据簇。随机采样只是工程上用来近似独立监督批次的方法。</p>
+<p>循环评论家需要序列、预热片段和 hidden state（隐藏状态）重建。马尔可夫形式假设 state 包含充分的历史。若只能部分 observation（观测），把每帧当作 state，可能出现两个相同输入却需要不同 value 的情况。</p>
 
-<h2 id="overestimate">Maximization converts zero-mean critic noise into positive bias <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=2572s">42:52</a></h2>
-<p>Suppose estimates are \(\widehat Q(a)=Q(a)+\varepsilon_a\) with \(\mathbb E\varepsilon_a=0\). In general,</p>
+<h2 id="overestimate">最大化会把评论家的零均值噪声变成正偏差 <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=2572s">42:52</a></h2>
+<p>设估计值为 \(\widehat Q(a)=Q(a)+\varepsilon_a\)，且 \(\mathbb E\varepsilon_a=0\)。一般有下面的不等式。</p>
 \[
 \mathbb E[\max_a\widehat Q(a)]\geq\max_a\mathbb E[\widehat Q(a)]=\max_aQ(a).
 \]
-<p>The same noisy estimates select and evaluate the apparent winner, so positive errors win disproportionately. With two equal true values zero and errors independently \(+1\) or \(-1\) with equal probability, the max is \(-1\) only when both are negative and \(+1\) otherwise. Its expectation is \((-1)/4+3/4=0.5\), despite each estimate being unbiased.</p>
-<p>Double Q-learning separates selection and evaluation. One estimator chooses \(a^\star=\arg\max_aQ_A(s',a)\); another evaluates \(Q_B(s',a^\star)\). Independent errors reduce the selection-evaluation coupling. Deep variants use online parameters for selection and target parameters for evaluation. This can reduce overestimation without guaranteeing zero bias: networks share data, features, and update history.</p>
-<p>Critic ensembles can estimate disagreement and use a minimum or lower confidence statistic for pessimism, especially under offline distribution shift. The minimum introduces downward bias and correlated ensemble members may understate epistemic uncertainty. Ensemble size, diversity mechanism, and target reduction are hyperparameters to validate, not a theorem that more critics always help.</p>
+<p>同一组带噪估计在选出候选最优动作后又负责评估，因此正误差更容易胜出。设两个真实 value 均为零，误差独立、等概率地取 \(+1\) 或 \(-1\)。两个误差均为负时最大值是 \(-1\)，其余情况为 \(+1\)。即使各个估计无偏，最大值的期望仍为 \((-1)/4+3/4=0.5\)。</p>
+<p>Double Q-learning（双 Q 学习）分开选择与评估。一个估计器选 \(a^\star=\arg\max_aQ_A(s',a)\)，另一个评估 \(Q_B(s',a^\star)\)。独立误差能减弱选择与评估的耦合。深度变体用在线参数选择，目标参数评估。共享数据、特征和更新历史仍可能产生偏差。</p>
+<p>评论家集成可以度量分歧，并用最小值或置信下界实现悲观估计，在离线数据 distribution shift（分布偏移）时尤其有用。最小值会引入向下偏差，相关的集成成员也可能低估 epistemic uncertainty（认知不确定性）。集成规模、如何促成多样性和如何聚合目标都是需要验证的超参数。</p>
 
-<h2 id="workflow">The full learning loop couples collection, regression, and policy change</h2>
-<p>One iteration begins by acting with an exploration policy, often an epsilon-greedy mixture in the discrete case. With probability (1-epsilon), choose an action maximizing the online critic; with probability (epsilon), sample another action. Store the resulting transition. Sample a replay minibatch, build terminal-masked targets with the target critic, minimize a robust TD loss on the online critic, and update the target parameters. Policy improvement occurs implicitly because the next greedy action uses the changed critic.</p>
-<p>This ordering exposes three clocks: environment steps, gradient steps, and target updates. Their ratio matters. Many gradient steps per new transition can overfit a narrow buffer and amplify bootstrap errors. Too few discard the sample-efficiency benefit of replay. A target copied too often tracks online noise; copied too rarely becomes stale. State these clocks in experiment reports because “one training step” is otherwise ambiguous.</p>
-<p>Exploration also changes the object being learned. Off-policy Q-learning targets the optimal greedy value while collecting under another behavior policy, provided the data and update conditions cover relevant state-action pairs in the tabular convergence setting. With a neural critic, finite replay, and greedy maximization, that asymptotic result does not guarantee stability. The behavior policy must visit actions whose relative values matter. In the grid, an agent that never moves upward cannot learn the upper route merely by repeatedly fitting its observed transitions.</p>
-<p>Separate truncation from termination. A time limit may stop data collection without indicating that the environment entered an absorbing terminal state. If a wrapper reports both flags, mask the bootstrap for genuine termination and decide deliberately how to treat truncation based on the continuing-task model. Treating every timeout as terminal biases values downward near the limit; bootstrapping through a genuine failure can inflate them.</p>
-<p>Reward scale determines target and gradient scale. Clipping rewards can stabilize training but changes the optimized return when reward magnitude carries meaning. Normalize observations using training statistics, and freeze or update those statistics consistently across online and target paths. A critic can fail because its inputs drift even when Bellman code is correct.</p>
-<p>For continuous action spaces, an actor \(\pi_\phi(s)\) supplies an approximate maximizer and is trained to increase \(Q_\theta(s,\pi_\phi(s))\). This yields an actor-critic method rather than a literal enumeration-based Q learner. Stochastic actors such as SAC add entropy and integrate or sample actions. The critic lessons remain: target separation, replay support, bootstrap bias, and overestimation still govern the learning signal.</p>
-<p>A minimal reproducibility record should include environment version, terminal semantics, reward transformation, network architecture, optimizer, exploration schedule, buffer capacity and warm-up, batch size, update-to-data ratio, target-update equation and cadence, loss threshold, gradient clip, evaluation policy, and random seeds. Omitting any of these can explain a failed reproduction more readily than a novel algorithmic effect.</p>
-<p>Keep a random-policy and a tabular oracle for small environments. The random baseline catches rewards or observations that make the task trivial, while the oracle gives exact values and reachable performance. For image-based versions of the same grid, compare the neural critic with the oracle after mapping frames back to known cells. This separates representation failure from Bellman-update failure. Also evaluate without exploration noise: training return under epsilon-greedy behavior and greedy deployment return answer different questions.</p>
+<h2 id="workflow">完整学习循环将数据采集、回归和 policy 变化连在一起</h2>
+<p>每轮先用 exploration policy（探索策略）行动，离散场景常用 epsilon-greedy（ε 贪心）混合 policy。以概率 (1-epsilon) 选出最大化在线评论家估值的 action，以概率 (epsilon) 随机采样。存入所得 transition，再抽取回放小批量，用目标评论家构造带 terminal masking 的目标，并对在线评论家最小化鲁棒的 temporal difference 损失，最后更新目标参数。下一次贪心 action 使用更新后的评论家，policy 也随之改进。</p>
+<p>这个过程涉及三种计数：环境步、梯度步和目标更新次数。新 transition 太少却更新太多次，会使模型过拟合狭窄缓冲区并放大 bootstrapping 误差。更新太少又得不到回放的数据效率。目标复制太频繁会跟着在线噪声变化，太少会过时。实验应报告这三项，因为“训练一步”可能含义不同。</p>
+<p>exploration（探索）也会改变学习所用的数据。表格 off-policy Q-learning 用另一种 behavior policy 采样，却以最优贪心 value 为目标。其收敛要求数据与更新覆盖相关 state–action pair（状态–动作对）。改用神经评论家、有限回放和贪心最大化后，渐近收敛结果无法保证稳定。behavior policy 必须尝试 value 差异会影响决策的 action。在网格中，如果 agent 从不向上，仅反复拟合已有 transition 无法学会上方路线。</p>
+<p>应区分截断和终止。时间上限可能停止采集，此时环境未必进入吸收 terminal state。若包装器分别给出两个标记，应对真正终止应用 bootstrapping 掩码，再根据持续任务模型决定怎样处理截断。将每次超时都视为终止会低估接近上限的 value，真实失败后继续 bootstrapping 又可能高估 value。</p>
+<p>reward 尺度决定目标和梯度尺度。裁剪 reward 可稳定训练，但如果 reward 大小具有实际含义，优化的 return 会改变。用训练统计量归一化 observation，并在在线及 target network 路径上一致地固定或更新这些统计量。即使 Bellman 更新代码正确，输入漂移仍可导致评论家失败。</p>
+<p>在连续 action space 中，行动者 \(\pi_\phi(s)\) 提供近似的最大化 action，并以提高 \(Q_\theta(s,\pi_\phi(s))\) 为训练目标。这构成 actor–critic（行动者–评论家）方法，取代了枚举 action 的 Q-learning（Q 学习）。SAC 等随机行动者加上熵项，对 action 积分或抽样。评论家的目标隔离、回放支持、bootstrapping 偏差和高估依然影响 learning signal（学习信号）。</p>
+<p>为便于复现，应至少记录环境版本、终止语义、reward 变换、网络架构、 optimizer、exploration 调度、缓冲区容量与预热、小批量大小、更新与数据的比率、目标更新公式与频率、损失阈值、gradient clipping、评估 policy 和随机种子。复现失败时应先检查这些细节，再判断是否有新的算法效应。</p>
+<p>小环境应保留随机 policy 基线和表格基准。随机基线可发现 reward 或 observation 是否让任务过于简单，表格基准给出精确 value 和可达到的表现。对于同一网格的图像版本，可把画面映回已知格子，再对照神经评论家的估值。这有助于定位失败来自表示还是 Bellman 更新。还应关闭 exploration 噪声进行评估，因为 ε 贪心行为的训练 return 和贪心部署 return 衡量的是不同问题。</p>
 
-<h2 id="diagnostics">A stable critic needs behavioral diagnostics, not loss alone</h2>
-<p>Track mean and quantiles of predicted Q, TD error, target value, reward, gradient norm, action gap, and terminal fraction. Compare predicted start-state value with empirical evaluation return. A falling TD loss can coexist with exploding values if predictions and targets drift together.</p>
-<p>Run controlled ablations against the exact grid: remove terminal masking, differentiate through the target, eliminate replay, synchronize the target every step, and replace double evaluation with a single max. Each should produce an expected signature. On larger tasks, evaluate several seeds and plot learning against real environment steps as well as optimizer updates.</p>
-<p>Coverage audits are essential. Bin replay by state region and action; probe critic uncertainty or disagreement outside dense support; inspect which actions the greedy policy selects there. A high value attached to an unseen action is a request for evidence, not proof of a discovery.</p>
+<h2 id="diagnostics">评论家的稳定性需要用行为和损失共同诊断</h2>
+<p>跟踪预测 Q 值、TD error、目标值、reward、gradient norm、action 间 value 差距和终止比例的均值与分位数。比较 start state（起始状态）预测 value 与实测评估 return。预测和目标若同步漂移，temporal difference 损失可能下降，而估值同时暴涨。</p>
+<p>用精确网格做控制变量消融，分别去掉 terminal masking、经目标反传梯度、移除回放、每一步同步 target network，以及用单一最大值替代双评估。每项改动都应产生预期现象。较大任务应评估多个随机种子，分别按真实环境步和优化步绘制学习曲线。</p>
+<p>应专门检查覆盖范围。按 state 区域和 action 给回放数据分桶，检查密集支持之外的评论家不确定性或分歧，再看贪心 policy 在那里选了什么。对未见 action 预测很高的 value 时，需要采集证据验证。</p>
 
-<h2 id="exercises">Exercises with worked solutions</h2>
-<details><summary>1. Relate value and advantage</summary><p>Show that the policy-weighted advantage has expectation zero.</p><p><strong>Solution.</strong> \(\sum_a\pi(a|s)A^\pi(s,a)=\sum_a\pi(a|s)Q^\pi(s,a)-V^\pi(s)\sum_a\pi(a|s)=V^\pi(s)-V^\pi(s)=0\).</p></details>
-<details><summary>2. Compute a terminal target</summary><p>A transition gives reward one and terminates. With \(\gamma=0.9\) and next maximum 20, what is the correct target?</p><p><strong>Solution.</strong> \(y=1+0.9(1-1)20=1\). Bootstrapping to 19 would leak value beyond termination.</p></details>
-<details><summary>3. Compute a three-step return</summary><p>Rewards are \(0,0,1\), the state after three steps is nonterminal with value 2, and \(\gamma=0.9\). Find \(G_t^{(3)}\).</p><p><strong>Solution.</strong> \(0+0.9(0)+0.9^2(1)+0.9^3(2)=0.81+1.458=2.268\).</p></details>
-<details><summary>4. Apply a soft target update</summary><p>Online scalar weight is 10, target weight is 2, and new-weight fraction \(\eta=0.05\). Find the updated target.</p><p><strong>Solution.</strong> \(\bar\theta'=0.05(10)+0.95(2)=2.4\). Stating the convention avoids confusing this with 9.6.</p></details>
-<details><summary>5. Verify max bias</summary><p>Reproduce the two-action \(\pm1\) example.</p><p><strong>Solution.</strong> Four equally likely pairs are \((-1,-1),(-1,1),(1,-1),(1,1)\). Their maxima are \(-1,1,1,1\), averaging \(0.5\), while each action's expected estimate is zero.</p></details>
-<details><summary>6. Distinguish clipping and Huber loss</summary><p>Why might both be used?</p><p><strong>Solution.</strong> Huber changes how each TD residual contributes before aggregation, becoming linear for outliers. Gradient clipping bounds the resulting parameter-gradient vector, including amplification from network Jacobians. Neither corrects target bias.</p></details>
+<h2 id="exercises">习题与解答</h2>
+<details><summary>1. value 与 advantage 的关系</summary><p>证明按 policy 加权的 advantage 期望为零。</p><p><strong>解答。</strong> \(\sum_a\pi(a|s)A^\pi(s,a)=\sum_a\pi(a|s)Q^\pi(s,a)-V^\pi(s)\sum_a\pi(a|s)=V^\pi(s)-V^\pi(s)=0\).</p></details>
+<details><summary>2. 计算终止转移的目标</summary><p>某条 transition 给出 reward 1 后终止。若 \(\gamma=0.9\)，后继最大值为 20，正确的目标是多少？</p><p><strong>解答。</strong> \(y=1+0.9(1-1)20=1\)。用后继 value bootstrapping 到 19 会在终止之后计入 value。</p></details>
+<details><summary>3. 计算三步 return</summary><p>reward 依次为 \(0,0,1\)，三步后 state 未终止，value 为 2，且 \(\gamma=0.9\)。求 \(G_t^{(3)}\)。</p><p><strong>解答。</strong> \(0+0.9(0)+0.9^2(1)+0.9^3(2)=0.81+1.458=2.268\).</p></details>
+<details><summary>4. 应用 target network 软更新</summary><p>在线标量权重为 10，目标权重为 2，新权重占比 \(\eta=0.05\)。求更新后的目标权重。</p><p><strong>解答。</strong> \(\bar\theta'=0.05(10)+0.95(2)=2.4\)。明确公式约定可避免误算为 9.6。</p></details>
+<details><summary>5. 验证取最大值造成的偏差</summary><p>重现两个 action、误差为 \(\pm1\) 的示例。</p><p><strong>解答。</strong> 四个等概率的误差对是 \((-1,-1),(-1,1),(1,-1),(1,1)\)。其最大值分别为 \(-1,1,1,1\)，平均为 \(0.5\)，各个 action 估计的期望却为零。</p></details>
+<details><summary>6. 区分裁剪与 Huber loss</summary><p>为什么可能同时使用这两者？</p><p><strong>解答。</strong> Huber 改变各个 temporal difference 残差在聚合前的贡献，对离群值转成线性。gradient clipping 约束聚合后的参数梯度向量，包括网络雅可比矩阵造成的放大。目标偏差需要单独修正。</p></details>
 
-<h2 id="limits">What this chapter establishes</h2>
-<p>Exact Bellman iteration is a contraction in the discounted tabular setting. Neural Q-learning converts that fixed point into repeated regression under changing data and targets. TD enables low-variance stitching but propagates approximation error; replay improves reuse and mixing but defines its own distribution; target networks and semi-gradients slow feedback; robust optimization limits outliers; and double estimators reduce maximization bias. These mechanisms make learning tractable, but only coverage, evaluation returns, and diagnostic tests establish whether a critic is useful.</p>
-<!-- BOOK-CONTENT-END --></article><nav class="page-turn" aria-label="Chapter navigation"><a rel="prev" href="lecture-17-advancing-robot-intelligence.html">Previous available chapter</a><a href="index.html">Lecture index</a><a rel="next" href="lecture-19-frontiers-and-research.html">Next available chapter</a></nav></main></div>
-<footer class="site-footer">Independent study notes. Stanford course recordings supply the topic sequence; added explanations and teaching constructions are separately attributed. Complete local reading edition; source and validation boundaries are recorded in this repository.</footer></body></html>
+<h2 id="limits">本章结论</h2>
+<p>在折扣表格设定下，精确 Bellman 迭代是 contraction。神经 Q-learning 将该 fixed point 转成不断变化的数据和目标下的反复回归。temporal difference 能以较低方差拼接经验，也会传播逼近误差。回放提高复用和混合程度，同时定义自己的分布。target network 和 semi-gradient 减缓反馈，鲁棒优化限制离群值，双估计器减小最大化偏差。评论家是否有用，仍需以数据覆盖、评估 return 和诊断结果验证。</p>
+<!-- BOOK-CONTENT-END --></article><nav class="page-turn" aria-label="章节导航"><a rel="prev" href="lecture-17-advancing-robot-intelligence.html">上一讲</a><a href="index.html">讲义目录</a><a rel="next" href="lecture-19-frontiers-and-research.html">下一讲</a></nav></main></div>
+<footer class="site-footer">本书为独立编写的学习笔记。主题顺序取自 Stanford 课程录像，补充讲解和教学示例另行标注来源。全书可在本地阅读，来源与验证范围见仓库记录。</footer></body></html>
