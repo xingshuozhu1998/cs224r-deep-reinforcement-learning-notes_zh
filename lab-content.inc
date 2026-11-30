@@ -1,32 +1,32 @@
-<h1>Numerical laboratory</h1>
-<p>The book's examples are deliberately small enough to inspect. The <a href="numerical_lab.py">standard-library Python laboratory</a> tests exact identities and finite counterexamples across policy gradients, value learning, preferences, planning, adaptation and physical deployment. Run <code>python numerical_lab.py</code> from this directory. Each chapter also contains a separately executable example.</p>
-<p>These experiments verify their stated mathematical models. They do not benchmark neural-network training or reproduce a robotics deployment. Change one assumption at a time and predict the result before running the calculation.</p>
-<h2>Explore three consequential quantities</h2>
-<section aria-labelledby="reliability-title"><h3 id="reliability-title">Long tasks multiply conditional reliability</h3>
-<p>Each stage has the displayed success probability conditional on all prior stages succeeding. The completion probability is the product of these conditional probabilities; independence is not assumed.</p>
-<label>Stage success probability <input id="stage-probability" type="number" min="0" max="1" step="0.01" value="0.95"></label>
-<label>Required stages <input id="stage-count" type="number" min="1" max="100" step="1" value="10"></label>
+<h1>数值实验</h1>
+<p>本书特意选用可以逐项核对的小规模例子。 <a href="numerical_lab.py">仅依赖 Python 标准库的实验程序</a> 通过精确的恒等式和有限反例，检验 policy gradient、value learning、preference、planning、adaptation 和真实环境部署中的问题。请在本目录运行 <code>python numerical_lab.py</code> 。各章还附有可单独运行的示例。</p>
+<p>实验验证的是各自给定的数学模型。神经网络训练的 benchmark 和机器人系统的部署复现超出了这些实验的范围。每次改变一个假设，在计算前先预测结果。</p>
+<h2>动手考察三个影响结果的量</h2>
+<section aria-labelledby="reliability-title"><h3 id="reliability-title">长程任务的成功率由各阶段的条件成功率相乘得到</h3>
+<p>这里的阶段成功率以此前各阶段全部成功为条件。将这些条件概率相乘，就得到整个任务的成功率，无需假设各阶段独立。</p>
+<label>阶段成功率 <input id="stage-probability" type="number" min="0" max="1" step="0.01" value="0.95"></label>
+<label>所需阶段数 <input id="stage-count" type="number" min="1" max="100" step="1" value="10"></label>
 <p id="reliability-result" role="status" aria-live="polite"></p></section>
-<section aria-labelledby="regret-title"><h3 id="regret-title">Fixed exploration has an ongoing cost</h3>
-<p>Assume two actions, a known best action and uniform random exploration. The expected regret per round is exploration probability times half the reward gap.</p>
-<label>Exploration probability <input id="exploration-probability" type="number" min="0" max="1" step="0.01" value="0.10"></label>
+<section aria-labelledby="regret-title"><h3 id="regret-title">固定 exploration 概率会持续产生代价</h3>
+<p>假设有两个 action，已知哪个最优，exploration 时按均匀分布随机选择。每轮的 expected regret（期望遗憾）等于 exploration 概率乘以 reward gap 的一半。</p>
+<label>Exploration 概率 <input id="exploration-probability" type="number" min="0" max="1" step="0.01" value="0.10"></label>
 <label>Reward gap <input id="reward-gap" type="number" min="0" max="1" step="0.05" value="0.30"></label>
 <p id="regret-result" role="status" aria-live="polite"></p></section>
-<section aria-labelledby="duration-title"><h3 id="duration-title">Skill duration changes discounting</h3>
-<p>A skill earns no intermediate reward and leads to a state of value one. Its high-level continuation value discounts by the number of primitive steps.</p>
-<label>Primitive discount <input id="primitive-discount" type="number" min="0" max="1" step="0.01" value="0.90"></label>
-<label>Skill duration <input id="skill-duration" type="number" min="1" max="100" step="1" value="2"></label>
+<section aria-labelledby="duration-title"><h3 id="duration-title">Skill 持续时间如何改变 discounting</h3>
+<p>一个 skill 在执行中途没有 reward，结束时到达 value 为 1 的 state。计算高层的 continuation value 时，应按实际经过的 primitive step 数进行折扣。</p>
+<label>每个 primitive step 的 discount factor <input id="primitive-discount" type="number" min="0" max="1" step="0.01" value="0.90"></label>
+<label>Skill 持续步数 <input id="skill-duration" type="number" min="1" max="100" step="1" value="2"></label>
 <p id="duration-result" role="status" aria-live="polite"></p></section>
-<h2>Where to look for each experiment</h2>
-<table><thead><tr><th>Chapters</th><th>What is checked</th></tr></thead><tbody>
-<tr><td>1–2</td><td>Sequential return, absorbing imitation error and multimodal action predictions.</td></tr>
-<tr><td>3–5</td><td>Exact score-function gradients, baseline variance, return targets, GAE, clipping and importance weighting.</td></tr>
-<tr><td>6–9</td><td>Bellman targets, Double Q, expectiles, conservative penalties, preference likelihood and DPO margins.</td></tr>
-<tr><td>10–13</td><td>Success at K, progress rewards, group normalization, planning gradients, goal termination and task posteriors.</td></tr>
-<tr><td>14–16</td><td>Confidence indices, information penalties, skill duration, interface reliability, reset accounting and recovery costs.</td></tr>
-<tr><td>17–19</td><td>Chapter-local simulation/adaptation calculations, exact grid values and research-pilot selection.</td></tr>
+<h2>各项实验对应的章节</h2>
+<table><thead><tr><th>章节</th><th>检验的内容</th></tr></thead><tbody>
+<tr><td>1–2</td><td>序贯决策中的 return、进入吸收状态的 imitation error，以及 multimodal action prediction。</td></tr>
+<tr><td>3–5</td><td>精确的 score-function gradient、baseline 的方差、return target、GAE、clipping 和 importance weighting。</td></tr>
+<tr><td>6–9</td><td>Bellman target、Double Q、expectile、保守惩罚项、preference likelihood 和 DPO margin。</td></tr>
+<tr><td>10–13</td><td>K 次尝试的成功率、progress reward、group normalization、planning gradient、目标终止条件和 task posterior。</td></tr>
+<tr><td>14–16</td><td>置信指数、信息惩罚项、skill 持续时间、接口可靠性、重置开销核算与恢复成本。</td></tr>
+<tr><td>17–19</td><td>各章的 simulation 和 adaptation 计算、网格中各状态的精确 value，以及如何选择研究预实验。</td></tr>
 </tbody></table>
-<p>See <a href="reader-validation.json">reader checks</a> and <a href="numerical-validation.json">numerical execution evidence</a> for the recorded validation scope. A passing finite example does not establish a theorem beyond its assumptions.</p>
+<p>原版的 <a href="reader-validation.json">阅读功能检查</a> 和 <a href="numerical-validation.json">数值运行记录</a> 列出了验证范围。有限示例通过检查，其结论仍受模型假设限制。</p>
 <script>
 (() => {
   const number = id => Number(document.getElementById(id).value);
