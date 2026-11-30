@@ -1,0 +1,201 @@
+{
+  "title": "Q-learning: extracting decisions from estimates of future reward",
+  "number": 6,
+  "video_id": "-7kv6jf0isQ",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "improvement",
+      "start": 245,
+      "end": 1016,
+      "lecture_material": "Greedy improvement, policy iteration, delayed reward propagation.",
+      "research_extension": "Exact finite discounted policy-improvement proof.",
+      "teaching_construction": "Three-stage delivery chain with tie-preserving iteration.",
+      "evidence_class": "proof and original numerical construction"
+    },
+    {
+      "section": "optimality",
+      "start": 1016,
+      "end": 1723,
+      "lecture_material": "Bellman optimality and sampled Q-learning.",
+      "research_extension": "Watkins-Dayan convergence assumptions; full primary paper inspected.",
+      "teaching_construction": "Contraction derivation and separation from approximation behavior.",
+      "evidence_class": "derivation"
+    },
+    {
+      "section": "exploration",
+      "start": 1723,
+      "end": 2454,
+      "lecture_material": "Epsilon-greedy, Boltzmann, replay and asynchronous collection.",
+      "research_extension": "None.",
+      "teaching_construction": "Exact action probabilities and conditional independence distinction.",
+      "evidence_class": "definition and implementation reasoning"
+    },
+    {
+      "section": "targets",
+      "start": 2454,
+      "end": 2791,
+      "lecture_material": "Target networks, regression targets, interpreting loss curves.",
+      "research_extension": "DQN primary publication abstract establishes historical control setting.",
+      "teaching_construction": "Frozen-target and terminal-mask contracts.",
+      "evidence_class": "method explanation"
+    },
+    {
+      "section": "double",
+      "start": 2791,
+      "end": 3206,
+      "lecture_material": "Maximization bias and Double DQN.",
+      "research_extension": "Primary Double DQN selection/evaluation equation and correlation limitation verified in full PDF.",
+      "teaching_construction": "Exact error enumeration and uniform-error action bound.",
+      "evidence_class": "derivation and tested example"
+    },
+    {
+      "section": "multistep",
+      "start": 3206,
+      "end": 3456,
+      "lecture_material": "N-step targets, behavior mismatch and practical corrections.",
+      "research_extension": "None.",
+      "teaching_construction": "Delivery/discard exact-fixed-point counterexample.",
+      "evidence_class": "counterexample"
+    },
+    {
+      "section": "practice",
+      "start": 3456,
+      "end": 3694.51,
+      "lecture_material": "Continuous action search, practical comparisons, QT-Opt.",
+      "research_extension": "Distributional RL primary abstract and corrected paper identity.",
+      "teaching_construction": "Equal means versus risk; executable target and bias checks.",
+      "evidence_class": "original teaching code and research context"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Chapter mechanisms.",
+      "research_extension": "None.",
+      "teaching_construction": "Six fully solved exercises.",
+      "evidence_class": "original teaching material"
+    }
+  ],
+  "references": [
+    {
+      "title": "Watkins and Dayan (1992), Q-learning",
+      "url": "https://www.gatsby.ucl.ac.uk/~dayan/papers/cjch.pdf",
+      "supports": "Finite tabular convergence with explicit coverage and learning-rate conditions."
+    },
+    {
+      "title": "Mnih et al. (2015), Human-level control through deep reinforcement learning",
+      "url": "https://www.nature.com/articles/nature14236",
+      "supports": "Primary abstract establishes DQN high-dimensional control setting; no inaccessible detailed empirical claim used."
+    },
+    {
+      "title": "van Hasselt et al., Deep Reinforcement Learning with Double Q-learning",
+      "url": "https://arxiv.org/pdf/1509.06461",
+      "supports": "Full primary equation: online action selection and target evaluation, incomplete independence."
+    },
+    {
+      "title": "Kalashnikov et al., QT-Opt",
+      "url": "https://arxiv.org/abs/1806.10293",
+      "supports": "Primary abstract verifies continuous-action robotic manipulation example."
+    },
+    {
+      "title": "Bellemare et al., A Distributional Perspective on Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1707.06887",
+      "supports": "Primary abstract verifies return-distribution research premise; corrects schedule's mismatched paper URL."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "improvement",
+      "symbols": "S,A,P,r,gamma,pi,V,Q,a_star,T_pi",
+      "check": "Finite discounted model, value conventions and greedy tie rule defined locally."
+    },
+    {
+      "section": "optimality",
+      "symbols": "Q_star,T_star,W,infinity_norm,R,d,Y,alpha",
+      "check": "Candidate table and sup norm; sampled target, true termination and per-pair rates defined."
+    },
+    {
+      "section": "exploration",
+      "symbols": "K,epsilon,b,tau",
+      "check": "Action count, random branch, behavior policy and temperature units defined."
+    },
+    {
+      "section": "targets",
+      "symbols": "phi,bar_phi",
+      "check": "Online and delayed parameter copies distinguished."
+    },
+    {
+      "section": "double",
+      "symbols": "Q_hat,e,a_hat",
+      "check": "Uniform approximation error and selected action defined before bound."
+    },
+    {
+      "section": "multistep",
+      "symbols": "n,Y_t_n",
+      "check": "Positive target length and terminal shortening stated."
+    }
+  ],
+  "limitations": [
+    "Full recording read; noisy local ASR terminology resolved with official slides and primary equations.",
+    "Tabular convergence assumptions do not establish deep Q-learning convergence.",
+    "Double-network errors are not independent merely because parameters are stored separately.",
+    "Original finite tests are mechanism checks, not trained neural or robot evaluations.",
+    "Distributional prediction alone does not specify a risk-sensitive control objective."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "97a7025abe8fa6e51a512d41046163948c5d10e63943b2832ac46c0f31119ed4",
+    "audio_duration": 3699.62375,
+    "segment_count": 119,
+    "last_segment_end": 3694.51
+  },
+  "checks": {
+    "prose_diagnostic_words": 3529,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 87 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full source read; policy improvement, optimality contraction, exploration, replay, target and Double DQN identities, multistep counterexample and six worked exercises reviewed."
+  }
+}

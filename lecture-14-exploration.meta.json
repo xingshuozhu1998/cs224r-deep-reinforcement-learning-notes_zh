@@ -1,0 +1,187 @@
+{
+  "title": "Exploration: spend actions to learn what matters",
+  "number": 14,
+  "video_id": "4tlSKdi8teU",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "sparse",
+      "start": 5,
+      "end": 492,
+      "lecture_material": "Sparse reward and structured exploration",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "regret",
+      "start": 523,
+      "end": 1215,
+      "lecture_material": "Bandits and regret",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "confidence",
+      "start": 1244,
+      "end": 1507,
+      "lecture_material": "Confidence bounds and posterior sampling",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "scale",
+      "start": 1533,
+      "end": 2124,
+      "lecture_material": "Interactive example and large MDPs",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "decouple",
+      "start": 2124,
+      "end": 2762,
+      "lecture_material": "Task-directed exploration",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "bottleneck",
+      "start": 2762,
+      "end": 3628,
+      "lecture_material": "Task representation and information bottleneck",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "progress",
+      "start": 3628,
+      "end": 4007,
+      "lecture_material": "Information progress and DREAM",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "diagnostic",
+      "start": 4007,
+      "end": 4356.69,
+      "lecture_material": "Program testing and grading",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original executable laboratory",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six original solved exercises",
+      "research_extension": "Primary-source confidence, bottleneck, DREAM and grading evidence integrated.",
+      "teaching_construction": "Original regret, uncertainty, Gaussian KL and progress derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "UCB1 finite-time analysis",
+      "url": "https://homes.di.unimi.it/cesa-bianchi/Pubblicazioni/ml-02.pdf",
+      "supports": "Bounded stationary bandit confidence indices and fixed exploration regret."
+    },
+    {
+      "title": "DREAM",
+      "url": "https://proceedings.mlr.press/v139/liu21s/liu21s.pdf",
+      "supports": "Decoupled exploration, compressed task codes and qualified consistency proposition."
+    },
+    {
+      "title": "Variational Information Bottleneck",
+      "url": "https://arxiv.org/abs/1612.00410",
+      "supports": "Variational information compression framework; KL identity independently derived."
+    },
+    {
+      "title": "DreamGrader",
+      "url": "https://ezliu.github.io/dreamgrader/",
+      "supports": "Program feedback through diagnostic meta-exploration."
+    },
+    {
+      "title": "Breakout grading study",
+      "url": "https://stanford.edu/~cpiech/bio/papers/breakoutGrading.pdf",
+      "supports": "Table 3 grading time and accuracy; percentages independently recomputed."
+    }
+  ],
+  "limitations": [
+    "Full recording read; local ASR is not publisher captions.",
+    "Realized comparison can be negative; expected regret is nonnegative under stationary conditional means.",
+    "DREAM consistency requires its stated assumptions and exact optimization.",
+    "Grading accuracy increased 5.9 percentage points; time reduction and throughput growth use different denominators.",
+    "Action-count comparisons are constructed examples, not universal complexity guarantees."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "6fe4231cff8d4169cf4fa39ac12035100c257909e4bf9b724f742104b5a6b106",
+    "audio_duration": 4361.856875,
+    "segment_count": 149,
+    "last_segment_end": 4356.69
+  },
+  "checks": {
+    "prose_diagnostic_words": 3039,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 96 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": "indices [1.1048, 2.0239]\nexpected regret 6; realized comparison -4; progress [0.64, 0.32]\n"
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "editorial_review": "Full recording and primary sources reviewed; expected versus realized regret, uncertainty of means, bottleneck KL, telescoping information reward and six solved exercises checked.",
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json"
+  }
+}

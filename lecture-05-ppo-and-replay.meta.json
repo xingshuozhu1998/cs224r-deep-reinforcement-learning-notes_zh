@@ -1,0 +1,197 @@
+{
+  "title": "PPO and replay: two ways to learn more from collected experience",
+  "number": 5,
+  "video_id": "cRGKc-nAWho",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "surrogate",
+      "start": 372,
+      "end": 1276,
+      "lecture_material": "Repeated actor-critic updates, ratio surrogate, stale advantages and unstable large updates.",
+      "research_extension": "None.",
+      "teaching_construction": "Warehouse continuation counterexample and precise local-surrogate derivative.",
+      "evidence_class": "derivation and original case"
+    },
+    {
+      "section": "kl",
+      "start": 1276,
+      "end": 1725,
+      "lecture_material": "KL regularization and caching old policy information.",
+      "research_extension": "PPO paper KL-penalty alternative.",
+      "teaching_construction": "Directed KL numerical example and sampled-probability versus full-distribution storage contract.",
+      "evidence_class": "definition and implementation reasoning"
+    },
+    {
+      "section": "clipping",
+      "start": 1725,
+      "end": 2269,
+      "lecture_material": "Clipped ratios, per-sample minimum and lower bound on original surrogate.",
+      "research_extension": "PPO primary equation 7 and sign-sensitive explanation, full PDF verified.",
+      "teaching_construction": "Four-case table, piecewise derivation, finite-difference tests and distinction from hard constraints or true-return bounds.",
+      "evidence_class": "mathematical derivation and original numerical diagnostics"
+    },
+    {
+      "section": "gae",
+      "start": 2269,
+      "end": 2822,
+      "lecture_material": "GAE, PPO outer loop, epochs, example hyperparameters and tuning-data accounting.",
+      "research_extension": "GAE paper residual identity.",
+      "teaching_construction": "Separates lambda from clipping range; frozen denominator contract; explicit update-count example.",
+      "evidence_class": "method explanation"
+    },
+    {
+      "section": "replay",
+      "start": 2822,
+      "end": 3894,
+      "lecture_material": "Replay buffer, behavior-mixture V problem, Q Bellman recursion, fresh next actions and coverage.",
+      "research_extension": "None.",
+      "teaching_construction": "Exact one-state counterexample and current-policy Q fixed point; stationary environment boundary.",
+      "evidence_class": "original derivation and failure example"
+    },
+    {
+      "section": "actor",
+      "start": 3894,
+      "end": 4041,
+      "lecture_material": "Current-action actor update at replay states, remaining state-distribution mismatch and simplified SAC precursor.",
+      "research_extension": "Primary SAC entropy objective and practical reparameterization/twin-critic details from Algorithms and Applications.",
+      "teaching_construction": "Explicit replay-state surrogate; finite entropy optimizer derivation and grasp probability calculation.",
+      "evidence_class": "derivation with labeled research extension"
+    },
+    {
+      "section": "comparison",
+      "start": 4041,
+      "end": 4156.21,
+      "lecture_material": "SAC/PPO/imitation comparison and robot examples.",
+      "research_extension": "No new benchmark claim.",
+      "teaching_construction": "Resource-comparison table, tuning-budget accounting, executable clipping and replay checks.",
+      "evidence_class": "evaluation design and original tested code"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Exercises address the chapter's lecture spine.",
+      "research_extension": "Entropy optimizer.",
+      "teaching_construction": "Six complete worked exercises.",
+      "evidence_class": "original teaching material"
+    }
+  ],
+  "references": [
+    {
+      "title": "Schulman et al. (2017), Proximal Policy Optimization Algorithms",
+      "url": "https://arxiv.org/pdf/1707.06347",
+      "supports": "Equation 7 clipped surrogate, sign-sensitive clipping, KL alternative and finite-batch reuse; full PDF read."
+    },
+    {
+      "title": "Schulman et al., High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+      "url": "https://arxiv.org/html/1506.02438v6",
+      "supports": "Residual weighting and multistep advantage identity, section 3 verified."
+    },
+    {
+      "title": "Haarnoja et al. (2018), Soft Actor-Critic",
+      "url": "https://proceedings.mlr.press/v80/haarnoja18b.html",
+      "supports": "Maximum-entropy objective distinguishes SAC from reward-only replay actor-critic."
+    },
+    {
+      "title": "Haarnoja et al., Soft Actor-Critic Algorithms and Applications",
+      "url": "https://arxiv.org/html/1812.05905v2",
+      "supports": "Actor reparameterization equations 8-10, critic pair, entropy term and squashed-action density correction; full primary text checked."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "surrogate",
+      "symbols": "pi_old,pi_theta,theta,M,s_i,a_i,A_hat_i,w_i,L",
+      "check": "Reference distribution, batch count, frozen advantages and probability ratio defined before derivative."
+    },
+    {
+      "section": "kl",
+      "symbols": "p,q,D_KL,beta,L_KL",
+      "check": "Support conditions, natural log units, direction and maximizing penalty sign stated."
+    },
+    {
+      "section": "clipping",
+      "symbols": "epsilon,c(w),ell,w,A,L_clip",
+      "check": "Clip domain, per-sample scalar advantage and lower-bound target defined locally."
+    },
+    {
+      "section": "gae",
+      "symbols": "phi,V_phi,gamma,delta_t,n,A_hat_t^(n),lambda",
+      "check": "Critic, discount, residual and multistep/trace parameters defined."
+    },
+    {
+      "section": "replay",
+      "symbols": "D,s,a,r,s_prime,d,Q^pi",
+      "check": "Stored transition contract, true termination and policy continuation defined."
+    },
+    {
+      "section": "actor",
+      "symbols": "J_D,xi,f_theta,H,alpha,q_a,p_a,c",
+      "check": "Replay-state objective, exogenous noise, entropy, temperature, finite values and Lagrange multiplier defined."
+    }
+  ],
+  "limitations": [
+    "Complete recording read; locally generated transcription is not publisher captions.",
+    "PPO clipping does not bound every realized probability ratio or ensure monotonic true-return improvement.",
+    "Replay requires relevant state/action coverage and applicable conditional dynamics.",
+    "The recording's simplified replay actor-critic omits SAC entropy; this is explicitly restored as research extension.",
+    "No universal algorithm stability ranking or classroom benchmark percentage generalized.",
+    "Numerical diagnostics are finite mechanism checks, not neural training or physical robot evaluations."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "1b87103724da9b121c3c6c9c6a411a58d485546c269d673ce601f7e292db8fb2",
+    "audio_duration": 4161.3758125,
+    "segment_count": 139,
+    "last_segment_end": 4156.21
+  },
+  "checks": {
+    "prose_diagnostic_words": 3577,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 86 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; ratio surrogate, directed KL, sign-sensitive clipping, replay estimand, entropy addition, resource comparison and six worked exercises reviewed."
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "title": "Reinforcement learning for reasoning: reward progress, inspect the outcome",
+  "number": 10,
+  "video_id": "O2VpNnwB4lM",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "problem",
+      "start": 5,
+      "end": 503,
+      "lecture_material": "Motivation and outcome versus reasoning quality",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "mdp",
+      "start": 503,
+      "end": 742,
+      "lecture_material": "Prefix MDP and terminal verification",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "rft",
+      "start": 742,
+      "end": 1305,
+      "lecture_material": "SFT and rejection fine-tuning",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "spurious",
+      "start": 1305,
+      "end": 1958,
+      "lecture_material": "Synthetic-data scaling and spurious steps",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "progress",
+      "start": 1958,
+      "end": 2419,
+      "lecture_material": "Rollout values and credit assignment",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "prover",
+      "start": 2419,
+      "end": 2687,
+      "lecture_material": "Advantages and continuation-policy dependence",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "training",
+      "start": 2687,
+      "end": 3686,
+      "lecture_material": "Masked good steps and prefix preference comparisons",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "online",
+      "start": 3686,
+      "end": 4043,
+      "lecture_material": "Online RL, GRPO and process supervision",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "lab",
+      "start": 4043,
+      "end": 4224.27,
+      "lecture_material": "Reasoning policies and budgets",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six original fully solved exercises",
+      "research_extension": "Primary reasoning and verifier papers integrated with explicit limits.",
+      "teaching_construction": "Original prefix examples, selection-bias calculation, statistical bound, tested code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "RL on Incorrect Synthetic Data Scales the Efficiency of LLM Math Reasoning by Eight-Fold",
+      "url": "https://arxiv.org/abs/2406.14532",
+      "supports": "RFT and ReST-EM data-selection comparison; eight-fold claim concerns data efficiency."
+    },
+    {
+      "title": "Rewarding Progress: Scaling Automated Process Verifiers for LLM Reasoning",
+      "url": "https://arxiv.org/abs/2410.08146",
+      "supports": "Prefix success probability and progress rewards; finite-difference interpretation qualified."
+    },
+    {
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "url": "https://arxiv.org/abs/2402.03300",
+      "supports": "GRPO within-group normalization and homogeneous-group limitation."
+    },
+    {
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "supports": "Recorded reasoning-RL context and verifiable rewards."
+    }
+  ],
+  "limitations": [
+    "Full recording read; ASR is not publisher captions.",
+    "Reasoning-step value is continuation-policy dependent and is not a proof of logical validity.",
+    "Final answer verification does not validate all intermediate steps.",
+    "Empirical eight-fold comparison concerns synthetic data in the studied setting, not universal compute savings.",
+    "GRPO component diagnostic is not a neural training implementation.",
+    "Terminal prefix success convention is distinguished from zero post-terminal value.",
+    "Statistical bounds and shaping counterexamples are original extensions."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "b355cd2408c3bd10edeeac6527abdb2eaf2aad9326cdd8f1716623258ddf14a9",
+    "audio_duration": 4229.504,
+    "segment_count": 164,
+    "last_segment_end": 4224.27
+  },
+  "checks": {
+    "prose_diagnostic_words": 3518,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 83 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; terminal convention, prefix credit, selection bias, rollout uncertainty, prefix DPO cancellation, GRPO normalization and six worked exercises checked."
+  }
+}

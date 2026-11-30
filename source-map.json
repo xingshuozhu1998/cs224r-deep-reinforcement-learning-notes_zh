@@ -1,0 +1,217 @@
+{
+  "course": "CS224R",
+  "term": "Spring 2025",
+  "status": "pre-draft source ledger",
+  "official_course": "https://cs224r.stanford.edu/spring_2025/",
+  "chapters": [
+    {
+      "chapter_order": 1,
+      "video_id": "EvHRQhMX7_w",
+      "video_url": "https://www.youtube.com/watch?v=EvHRQhMX7_w",
+      "duration_seconds": 3179,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/01_cs224r_intro_2025.pdf",
+      "slides_sha256": "88a467bf49a21e785450a1a8c2d12c28acf76a7d7b2512927ff2889dc2fde5da",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 2,
+      "video_id": "WxRDyObrm_M",
+      "video_url": "https://www.youtube.com/watch?v=WxRDyObrm_M",
+      "duration_seconds": 4025,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/02_cs224r_imitation_2025.pdf",
+      "slides_sha256": "b64702469e681abff6330c08405541befd6e8c517295eccb3e89343d0d45483d",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 3,
+      "video_id": "KCAOXd4IO9o",
+      "video_url": "https://www.youtube.com/watch?v=KCAOXd4IO9o",
+      "duration_seconds": 3758,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/03_cs224r_policy_gradients_2025.pdf",
+      "slides_sha256": "5e62e671fc9d896f7e9fa8160647683d5997eced35c586f2c2446752da63ef44",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 4,
+      "video_id": "oejFZShW9hU",
+      "video_url": "https://www.youtube.com/watch?v=oejFZShW9hU",
+      "duration_seconds": 3810,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/04_cs224r_actor_critic_2025.pdf",
+      "slides_sha256": "b95dcc04ab6d20263c3ecd7cbd26f67dbbf490efb5599b234979ebbb45eb912e",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 5,
+      "video_id": "cRGKc-nAWho",
+      "video_url": "https://www.youtube.com/watch?v=cRGKc-nAWho",
+      "duration_seconds": 4162,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/05_cs224r_offpolicy_actor_critic_2025.pdf",
+      "slides_sha256": "f625dbae9664a2306941ebef150c6421f9994ea4b574fab770e94f9719e46791",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 6,
+      "video_id": "-7kv6jf0isQ",
+      "video_url": "https://www.youtube.com/watch?v=-7kv6jf0isQ",
+      "duration_seconds": 3700,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/06_cs224r_qlearning_2025.pdf",
+      "slides_sha256": "00ce35329538587b2b69bbfbef1fa60e305a7aece297a437e261a3863b38fb7e",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 7,
+      "video_id": "lRDaXnPIzks",
+      "video_url": "https://www.youtube.com/watch?v=lRDaXnPIzks",
+      "duration_seconds": 4071,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/07_cs224r_offline_rl_2025.pdf",
+      "slides_sha256": "f3e532e233a11b366d7ddc911afc3534ec97a6c9647b8c2c9d17c2abcc98353b",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 8,
+      "video_id": "PDIxDhA9Z6Y",
+      "video_url": "https://www.youtube.com/watch?v=PDIxDhA9Z6Y",
+      "duration_seconds": 3959,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/08_cs224r_reward_learning_2025.pdf",
+      "slides_sha256": "ba09e9eab0fab58f891102658df38e97be23228e2662e6b203c983053795811e",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 9,
+      "video_id": "XKLGuwvSKvI",
+      "video_url": "https://www.youtube.com/watch?v=XKLGuwvSKvI",
+      "duration_seconds": 3771,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/09_cs224r-2025-rlhf.pdf",
+      "slides_sha256": "bf2acbd4af35aed416b6e4cc7c02c0f6dd50156a6613815ba6b919f97b2d0403",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 10,
+      "video_id": "O2VpNnwB4lM",
+      "video_url": "https://www.youtube.com/watch?v=O2VpNnwB4lM",
+      "duration_seconds": 4230,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/10_cs224r-rl_for_reasoning_lecture.pdf",
+      "slides_sha256": "889e02d1a0b3b806fd3f24abda91ebeee66f897b51c2825ade982fc07c4c754e",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 11,
+      "video_id": "PvqyGnOirgA",
+      "video_url": "https://www.youtube.com/watch?v=PvqyGnOirgA",
+      "duration_seconds": 4400,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/11_cs224r_mbrl_2025.pdf",
+      "slides_sha256": "b98822541ef930449612307c78f2e95c488a73171fc7747e8049edeacf76a191",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 12,
+      "video_id": "qNdsI_4AQJw",
+      "video_url": "https://www.youtube.com/watch?v=qNdsI_4AQJw",
+      "duration_seconds": 4230,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/12_cs224r_mtrl_gcrl_2025.pdf",
+      "slides_sha256": "967b0a188b0d11868fdd320219071efda824b0e278a669d2e6246cb1c095910d",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 13,
+      "video_id": "wSiyEpvoGkA",
+      "video_url": "https://www.youtube.com/watch?v=wSiyEpvoGkA",
+      "duration_seconds": 4151,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/13_cs224r_metarl_2025.pdf",
+      "slides_sha256": "f5689c3f9de2aefca9409711fe77c522a6ed00a9864b2d72c072b6a33c23a8d6",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 14,
+      "video_id": "4tlSKdi8teU",
+      "video_url": "https://www.youtube.com/watch?v=4tlSKdi8teU",
+      "duration_seconds": 4362,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/14_cs224r_exploration_2025.pdf",
+      "slides_sha256": "7eb895717745f740862d014c46e1a3424a88d1008957fbdd15cfe8067de7af35",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 15,
+      "video_id": "iKWYLSVAtfM",
+      "video_url": "https://www.youtube.com/watch?v=iKWYLSVAtfM",
+      "duration_seconds": 4173,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/15_cs224r_hierarchy_2025.pdf",
+      "slides_sha256": "38962f279c89b342bfebf0f02baf7226ad878394b74c618693eb4a491d6ac998",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 16,
+      "video_id": "rbaWQQLrzl0",
+      "video_url": "https://www.youtube.com/watch?v=rbaWQQLrzl0",
+      "duration_seconds": 3944,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/16_cs224r_autonomy_2025.pdf",
+      "slides_sha256": "3bb438b112626ad5264cfbcbb4d6f3c4e94b5d4a9c8ddc1bb1a7c2b46c8f7426",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 17,
+      "video_id": "Hp1WBWghrak",
+      "video_url": "https://www.youtube.com/watch?v=Hp1WBWghrak",
+      "duration_seconds": 2989,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/17_rl_for_robotics.pdf",
+      "slides_sha256": "56562dd211d110d15a450c5bfc3ce5728fc65b05a67f4c8258d84526ead25464",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 18,
+      "video_id": "07MQNMcxhZU",
+      "video_url": "https://www.youtube.com/watch?v=07MQNMcxhZU",
+      "duration_seconds": 3039,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/section_q_learning_tutorial.pdf",
+      "slides_sha256": "73ef14795147248fcb146a817ae113e23bbd67afdeee778d985cde1cda35526d",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    },
+    {
+      "chapter_order": 19,
+      "video_id": "FacJ_1tTSx4",
+      "video_url": "https://www.youtube.com/watch?v=FacJ_1tTSx4",
+      "duration_seconds": 4249,
+      "slides_url": "https://cs224r.stanford.edu/spring_2025/slides/18_cs224r_frontiers_how_to_research.pdf",
+      "slides_sha256": "4872a3115ce627589f4d108b453259344e62676200e2448d98af9437ccd5664c",
+      "transcript_status": "awaiting shared local ASR",
+      "sections": [],
+      "coverage_status": "not yet mapped"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "title": "Model-based planning: imagine actions, execute one, observe again",
+  "number": 11,
+  "video_id": "PvqyGnOirgA",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "map",
+      "start": 5,
+      "end": 333,
+      "lecture_material": "Algorithm taxonomy and model-based learning",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "fit",
+      "start": 333,
+      "end": 916,
+      "lecture_material": "Dynamics prediction and known structure",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "representation",
+      "start": 916,
+      "end": 1187,
+      "lecture_material": "Latent representations and reward modeling",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "gradient",
+      "start": 1187,
+      "end": 1934,
+      "lecture_material": "Differentiating return into action sequences; corrected ascent sign",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "sampling",
+      "start": 1934,
+      "end": 2895,
+      "lecture_material": "Random shooting and cross-entropy method",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "coverage",
+      "start": 2895,
+      "end": 3094,
+      "lecture_material": "Distribution shift and iterative model fitting",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "mpc",
+      "start": 3094,
+      "end": 3654,
+      "lecture_material": "Open-loop versus closed-loop execution and warm starts",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "tail",
+      "start": 3654,
+      "end": 4010,
+      "lecture_material": "Task flexibility, planner distillation and terminal value",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "hand",
+      "start": 4010,
+      "end": 4394.45,
+      "lecture_material": "Dexterous-hand PDDM case study",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original finite numerical diagnostic",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six solved original exercises",
+      "research_extension": "Verified PDDM/PETS primary methods; mathematical bounds and examples are original extensions.",
+      "teaching_construction": "Finite planning derivation, disturbance experiment, error bounds, code and worked exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "Deep Dynamics Models for Learning Dexterous Manipulation",
+      "url": "https://proceedings.mlr.press/v100/nagabandi20a.html",
+      "supports": "Learned dynamics and model-predictive control for manipulation."
+    },
+    {
+      "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+      "url": "https://arxiv.org/abs/1805.12114",
+      "supports": "Probabilistic dynamics, trajectory sampling and CEM planning."
+    }
+  ],
+  "limitations": [
+    "Full recording read; local ASR is not publisher captions.",
+    "Model-generated policy-training data was deferred to the next recording.",
+    "Model fitting loss and task performance are distinct.",
+    "Uniform total-variation bound is not implied by average squared prediction error.",
+    "MPC does not by itself guarantee stability or safe constraint satisfaction.",
+    "Ensemble agreement can coexist with shared error.",
+    "Action gradient ascent sign follows the explicit correction in the recording.",
+    "Toy code does not reproduce the neural robot experiment."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "824ef875019079aa4dac74f164af89d96495f0337748bb4f2d88e29ddc498cc0",
+    "audio_duration": 4399.542875,
+    "segment_count": 149,
+    "last_segment_end": 4394.45
+  },
+  "checks": {
+    "prose_diagnostic_words": 3517,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 93 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; gradient sign, action sensitivities, convex optimum, CEM multimodality, coupling bound, observed-disturbance replanning and terminal-value regret independently checked."
+  }
+}

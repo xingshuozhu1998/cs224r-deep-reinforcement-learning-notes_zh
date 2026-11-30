@@ -1,0 +1,221 @@
+{
+  "title": "Offline reinforcement learning: improving within the evidence",
+  "number": 7,
+  "video_id": "lRDaXnPIzks",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "setting",
+      "start": 445,
+      "end": 1193,
+      "lecture_material": "Offline setting, unknown behavior mixture and deployment distribution.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "failure",
+      "start": 1193,
+      "end": 1607,
+      "lecture_material": "Unsupported action queries, overestimation feedback and coverage.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "stitching",
+      "start": 1607,
+      "end": 1949,
+      "lecture_material": "Reward selection, trajectory stitching and filtered cloning.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "weighting",
+      "start": 1949,
+      "end": 2374,
+      "lecture_material": "Exponential advantage weighting, implicit constraints and temperature.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "awr",
+      "start": 2374,
+      "end": 3224,
+      "lecture_material": "Behavior advantages, Monte Carlo, deterministic policy discussion and recorded-action TD.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "expectiles",
+      "start": 3224,
+      "end": 3734,
+      "lecture_material": "Asymmetric loss and upper expectile intuition.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "iql",
+      "start": 3734,
+      "end": 4064.62,
+      "lecture_material": "Separate Q and V fits, actor extraction, IQL and IDQL.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "conservative",
+      "start": null,
+      "end": null,
+      "lecture_material": "Official slide extension; not covered in spoken recording.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original numerical checks.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six fully worked original exercises.",
+      "research_extension": "Primary AWR/AWAC/IQL checked; CQL explicitly slides-only; IDQL abstract context.",
+      "teaching_construction": "Original warehouse examples, finite derivations and explicit assumption boundaries.",
+      "evidence_class": "recording with labeled original teaching and primary-source clarification"
+    }
+  ],
+  "references": [
+    {
+      "title": "Advantage-Weighted Regression",
+      "url": "https://arxiv.org/html/1910.00177v3",
+      "supports": "Constrained-improvement motivation; full derivation inspected."
+    },
+    {
+      "title": "AWAC",
+      "url": "https://arxiv.org/html/2006.09359v6",
+      "supports": "Current-policy TD evaluation versus recorded-next-action simplification; full equations verified."
+    },
+    {
+      "title": "Implicit Q-Learning",
+      "url": "https://arxiv.org/pdf/2110.06169",
+      "supports": "Equations5-7, expectile sign and averaging environment outcomes; full relevant sections verified."
+    },
+    {
+      "title": "Conservative Q-Learning",
+      "url": "https://arxiv.org/pdf/2006.04779",
+      "supports": "Equation4 and non-pointwise qualified lower bounds; slides extension."
+    },
+    {
+      "title": "IDQL",
+      "url": "https://arxiv.org/abs/2304.10573",
+      "supports": "Abstract-level implicit actor and diffusion extraction context."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "setting",
+      "symbols": "D,s,a,r,s_prime,d,mu,pi,J,P,gamma,c_j,d_j",
+      "check": "Locally defined before use, probability/support and sign conventions explicit."
+    },
+    {
+      "section": "weighting",
+      "symbols": "Q,V,A,theta,beta,q_a,m_a,p_a,F,c,Z,KL",
+      "check": "Locally defined before use, probability/support and sign conventions explicit."
+    },
+    {
+      "section": "awr",
+      "symbols": "G_t,A_hat,mu",
+      "check": "Locally defined before use, probability/support and sign conventions explicit."
+    },
+    {
+      "section": "expectiles",
+      "symbols": "x,v,u,tau,ell,lambda,p",
+      "check": "Locally defined before use, probability/support and sign conventions explicit."
+    },
+    {
+      "section": "iql",
+      "symbols": "phi,psi,bar_phi,L_V,L_Q",
+      "check": "Locally defined before use, probability/support and sign conventions explicit."
+    },
+    {
+      "section": "conservative",
+      "symbols": "alpha,q_j,softmax",
+      "check": "Locally defined before use, probability/support and sign conventions explicit."
+    }
+  ],
+  "limitations": [
+    "Full source read; local ASR is not publisher captions.",
+    "Corrected illustrative arithmetic 10+1-5 averages2, not3.",
+    "A deterministic behavior policy has zero true observed-action advantage but can have nonzero stochastic return residuals.",
+    "Slides use V-Q with lambda below one half; primary-paper Q-V uses tau above one half.",
+    "Recorded-action SARSA-style target differs from published AWAC current-policy evaluation.",
+    "CQL appears in slides but was not developed in this recording.",
+    "Finite numerical checks do not establish deployment value or neural support containment."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "792292869ae06801a85d2b6faaebb66004ad1705a291115d697bc498061b147c",
+    "audio_duration": 4070.0516875,
+    "segment_count": 136,
+    "last_segment_end": 4064.62
+  },
+  "checks": {
+    "prose_diagnostic_words": 3749,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 94 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; corrected mean arithmetic, expectile sign, deterministic-policy nuance and AWAC simplification; all original examples and six worked answers checked."
+  }
+}

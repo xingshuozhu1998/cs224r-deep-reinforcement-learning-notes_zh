@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="book-content-sha256" content="24ca249c4825318e7ea90ff0859de2e4987ce92d4337c7c13fea2260f71c69b9"><title>Advancing robot intelligence with adaptation and privileged learning · CS224R</title>
+<link rel="stylesheet" href="assets/book.css"><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="assets/mathjax-tex-svg.js"></script><script defer src="assets/book.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html">CS224R · Spring 2025</a><nav class="course-nav" aria-label="Book"><a href="index.html">Lectures</a><a href="source-map.html">Source map</a><a href="references.html">References</a><a href="numerical-lab.html">Numerical lab</a></nav></header>
+<div class="layout"><aside class="toc" id="chapter-toc" aria-label="On this page"><h2>On this page</h2></aside><main id="main">
+<div class="reading-tools" aria-label="Reading controls"><button id="theme-toggle" aria-pressed="false">Light theme</button><button id="text-toggle" aria-pressed="false">Larger text</button><button id="solutions-toggle" aria-pressed="false">Expand solutions</button><button id="print-page">Print with solutions</button></div>
+<article id="chapter-content"><!-- BOOK-CONTENT-START --><h1>Advancing robot intelligence with adaptation and privileged learning</h1>
+<p class="lead">Robots fail when the world differs from training: payload changes, feet slip, terrain is hidden, and cameras see only a partial future. Rapid motor adaptation addresses this by training with privileged simulation variables, then learning a deployable encoder that infers a control-sufficient latent from recent experience. The latent need not identify physics by name; it must let the frozen policy choose the right action quickly.</p>
+<p>Our running quadruped has proprioceptive observation \(o_t\), previous action \(a_{t-1}\), unobserved environment factors \(e_t\) such as mass, friction, motor strength, and terrain, and action \(a_t\). In simulation an encoder \(\mu(e_t)=z_t\) gives privileged latent \(z_t\), and base policy \(a_t=\pi(o_t,a_{t-1},z_t)\). At deployment an adaptation module \(\varphi(h_t)=\hat z_t\) uses history \(h_t=(o_{t-k:t},a_{t-k:t-1})\).</p>
+<p class="source-note">Based on <a href="https://www.youtube.com/watch?v=Hp1WBWghrak">CS224R lecture 17</a> and guest slides: rapid motor adaptation, vision-based locomotion, in-hand rotation, and open problems for general robots. RMA, visual locomotion, and rotation claims are checked against primary papers. The scalar adaptation lab, identifiability analysis, and exercises are original teaching constructions. The final segment is explicitly speculative and is labeled accordingly.</p>
+
+<h2 id="success">Successful RL needs an objective and scalable evaluation <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=5s">0:05</a></h2>
+<p>The lecture contrasts imitation learning's use of examples with reinforcement learning's use of evaluated outcomes. This is an empirical characterization of highlighted successful systems, not a definition: reinforcement learning can be off policy, as SAC demonstrates, and imitation can be interactive, as DAgger demonstrates. The useful distinction is where supervision comes from.</p>
+<p>AlphaGo, verifiable reasoning, and simulated locomotion share two enabling conditions in the talk: rewards can be computed and candidate policies can be evaluated at scale. Sparse win/loss is sufficient when search and simulation generate vast experience. Robotics gains the same advantage when contact simulation is credible enough and faster than hardware experimentation.</p>
+<p>A reward is still a specification. Velocity tracking alone can produce impacts, high energy use, or damaging gait. Locomotion rewards add energetic, stability, and impact terms. Their weights determine behavior, so real hardware metrics must validate that the shaped reward preserved the intended task.</p>
+
+<h2 id="rma-train">RMA first trains a policy with privileged physics <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=500s">8:20</a></h2>
+<p>In <a href="https://arxiv.org/abs/2107.04034">RMA</a> phase one, randomize environment factors \(e\sim p_{\rm sim}(e)\): payload, center of mass, friction, terrain height, and actuator strength. The privileged encoder and policy maximize simulated return</p>
+\[
+\max_{\pi,\mu}\;\mathbb E_{e,\tau}\left[\sum_t\gamma^tr(o_t,a_t,e)\right],
+\qquad a_t=\pi(o_t,a_{t-1},\mu(e)).
+\]
+<p>Providing \(e\) lets one policy specialize its action to the current environment instead of being robust through one compromise behavior. The encoder compresses variables into \(z\). Its coordinates are learned for control, so individual dimensions need not correspond to friction or mass.</p>
+<p>Domain randomization without a latent trains a robust baseline \(a_t=\pi_{\rm robust}(o_t,a_{t-1})\). It can succeed across moderate variation but cannot deliberately switch behavior based on an inferred payload. An explicit system-identification baseline predicts named physical parameters. That is a harder target than control requires and can be nonidentifiable from finite history.</p>
+
+<h2 id="identifiability">Control-sufficient adaptation is weaker than physical identification <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=961s">16:01</a></h2>
+<p>Two physical worlds may generate the same observed history under executed actions. Then exact identification is impossible from that history. Yet they may require the same optimal next action, so a control-sufficient latent can merge them. Formally, an encoder is sufficient for a policy class if histories with the same latent have the same optimal action distribution for the downstream task; it need not recover \(e\).</p>
+<p>For a scalar velocity model \(v_{t+1}=v_t+g u_t\), gain \(g\) is not identifiable if every \(u_t=0\). With nonzero commands, the least-squares estimate is \(\hat g=\sum_tu_t(v_{t+1}-v_t)/\sum_tu_t^2\). If drag and gain both vary but actions and velocities are collinear, many parameter pairs can fit. A latent controller may still learn the extra acceleration needed.</p>
+<p>The lecture's plots show learned latent dimensions reacting to slip and payload changes. This demonstrates sensitivity correlated with useful events; it does not assign a unique physical meaning to each coordinate. Causal interpretation would require controlled interventions and invariance checks.</p>
+
+<h2 id="distill">A history encoder distills privileged behavior on student states <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=1104s">18:24</a></h2>
+<p>At deployment \(e_t\) is unavailable. Phase two freezes the base policy and privileged encoder, then trains \(\varphi(h_t)\) to match \(\mu(e_t)\). If training only uses histories generated by the privileged teacher, the student may visit different states after its own errors and encounter unseen inputs. Dataset aggregation addresses this.</p>
+<p>Roll out the current student in simulation, query the privileged encoder for the target latent at every visited student state, append \((h_t,\mu(e_t))\), regress \(\varphi\), and repeat. This is the DAgger logic: label the learner's occupancy rather than only expert occupancy. The supervision target remains privileged, but the histories belong to the deployable system.</p>
+<p>Feedforward adaptation does not update policy weights at test time. The network maps new history to a new latent in one forward pass, and the fixed policy reacts. This resembles in-context adaptation operationally, but it is not gradient-based learning during deployment.</p>
+<pre><code class="language-python"># Scalar identification from a recent transition window.
+def estimate_gain(actions, velocities):
+    if len(velocities) != len(actions) + 1:
+        raise ValueError("One more velocity than action is required")
+    triples = zip(actions, velocities, velocities[1:])
+    num = sum(u * (v1 - v0) for u, v0, v1 in triples)
+    den = sum(u * u for u in actions)
+    if den == 0:
+        raise ValueError("gain is not identifiable without excitation")
+    return num / den
+
+
+g_true = 0.6
+u = [1.0, -0.5, 0.75, 1.25]
+v = [0.0]
+for a in u:
+    v.append(v[-1] + g_true * a)
+g_hat = estimate_gain(u, v)
+assert abs(g_hat - g_true) &lt; 1e-12
+assert abs((1.0 / g_hat) * g_true - 1.0) &lt; 1e-12
+try:
+    estimate_gain([0], [0, 0])
+except ValueError:
+    pass
+else:
+    raise AssertionError("Unidentifiable gain must be rejected")
+print(g_hat)</code></pre>
+<p>The final assertion shows a one-step command \(u=1/\hat g\) produces unit velocity change in this ideal model. It is a transparent analogue, not a reproduction of RMA's neural latent or hardware experiments.</p>
+
+<h2 id="rates">The deployed system can adapt at a slower rate than it controls <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=779s">12:59</a></h2>
+<p>The recorded RMA system trained modules in lockstep at 100 Hz. On hardware the base policy ran at 100 Hz while the adaptation module ran at 10 Hz because of onboard compute. Performance remained adequate in the reported tests despite this unmodeled rate mismatch. That is evidence for this system, not a general sampling theorem.</p>
+<p>Between latent updates, the controller uses stale \(\hat z\). If environment factors change with characteristic time shorter than 0.1 seconds, the assumption can fail. Test latency, jitter, dropped frames, and sudden payload or contact changes. A zero-order-held latent also creates hybrid dynamics: fast policy actions are conditioned on a piecewise constant context.</p>
+<p>Hardware results included slippery surfaces, moving footholds, and payload disturbances. The ablation freezing adaptation after the first estimate degraded behavior, supporting the claim that continual latent updates mattered. It does not isolate every architectural difference unless all other components remain identical.</p>
+
+<h2 id="vision">Vision is valuable when contact arrives too late <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=1275s">21:15</a></h2>
+<p>Blind proprioceptive control can recover after unexpected contact, but gaps, stepping stones, and high obstacles require anticipation. Repeatedly colliding with stairs also wastes energy and hardware life. Vision supplies information before contact.</p>
+<p>A conventional pipeline builds a metric terrain map and then controls from it. Pose drift, nonrigid scenes, occlusion, and reconstruction choices can erase task-relevant edge evidence. The lecture's alternative couples egocentric depth directly to control. This is not an assertion that maps are intrinsically bad; explicit maps support planning and inspection when their accuracy and interface match the task.</p>
+<p>The primary <a href="https://proceedings.mlr.press/v205/agarwal23a.html">vision-based locomotion work</a> reports that the direct approach especially improved challenging terrains in its studied setup. Simple slopes showed smaller gaps. Preserve that conditional result rather than claiming map-free control universally dominates.</p>
+
+<h2 id="vision-distill">Privileged terrain teaches a deployable depth policy <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=1971s">32:51</a></h2>
+<p>Phase one trains with exact simulator terrain samples and environment factors. Phase two copies and freezes the action policy, then learns recurrent encoders that replace privileged terrain and factor latents with estimates from depth and proprioceptive history. The teacher labels the student's visited states through aggregation.</p>
+<p>This separation saves rendering cost during RL and gives dense privileged targets. It also creates a representation contract: the student must predict latents the frozen action head can use. Matching latent mean-squared error is a proxy. Validate closed-loop success because some latent errors matter far more than others.</p>
+<p>An RNN provides temporal context for contact and motion. Longer context can reveal dynamics but can also exploit simulator periodicity, clock cues, or reward structure. Randomizing disturbance timing and testing novel temporal patterns reduces that shortcut. The lecture did not report a transformer ablation, so no architecture ranking follows.</p>
+
+<h2 id="manipulation">The same principle transfers to in-hand rotation within a bounded task <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=2300s">38:20</a></h2>
+<p>The <a href="https://arxiv.org/abs/2210.04887">in-hand object-rotation work</a> adapts across object mass, friction, center of mass, and shape using proprioceptive history. Differences between commanded and measured joint motion reveal contact. The shown task rotates objects about a specified axis; it should not be inflated into arbitrary dexterous reorientation.</p>
+<p>Hands add partial contact, discontinuity, and object diversity. A latent that is adequate for maintaining axial rotation may omit pose information needed for regrasping or tool use. Task sufficiency is always relative to reward and action set.</p>
+<p>The lecture also shows applications beyond locomotion, including flight, as evidence that privileged simulation and deployable inference form a reusable pattern. Transfer still depends on whether simulation captures the dynamics and observations that determine real actions.</p>
+
+<h2 id="frontier">General-purpose manipulation remains an open systems problem <a class="timestamp" href="https://www.youtube.com/watch?v=Hp1WBWghrak&amp;t=2534s">42:14</a></h2>
+<p>Humanoid demonstrations illustrate progress, but the speaker explicitly notes that shown manipulation was not yet reliably human-level. Videos establish existence of selected rollouts, not failure rates across deployment. Reliability needs repeated trials, scenario coverage, intervention logs, and tail metrics.</p>
+<p>Locomotion benefited from fast rigid-body simulation and programmatic velocity rewards. Manipulation involves deformable objects, cutting, fluids, tool contacts, and long-horizon task intent. Some interactions can be simulated slowly; others have large gaps. Reward models might generalize task understanding, but RL can exploit their errors.</p>
+<p>From approximately 46:04 onward the talk is explicitly speculative: more compute may improve simulation, general reward models may replace hand specifications, and sparse rewards plus search may unlock superhuman robotics. These are research hypotheses. Demonstrations from Tesla are context, not evidence of current general reliability.</p>
+
+<h2 id="diagnostics">A deployment audit should separate adaptation, robustness, and perception</h2>
+<p>Compare the privileged teacher, distilled adapter, adapter frozen at reset, robust policy without latent, explicit system identification, and any test-time fine-tuning baseline. Match reward, randomization, network capacity, and evaluation scenarios. Report both simulated and physical results with repeated trials.</p>
+<p>Intervene on one factor at a time—payload, friction, motor weakness, camera corruption—and plot latent response, action response, tracking, energy, impacts, and falls. Test factor combinations outside training. A latent that moves is not enough; its change must improve closed-loop behavior.</p>
+<p>For vision, compare raw-depth control with clean and noisy map pipelines under identical perception latency. Include camera occlusion and calibration shift. For safety, impose torque, temperature, and workspace limits outside the learned policy and log when they activate.</p>
+
+<h2 id="experiment">A decisive experiment isolates what the latent contributes</h2>
+<p>Start with a factorial design. Cross adaptation on or off, privileged versus estimated latent, familiar versus shifted environment, and proprioception versus added vision. Hold the base policy weights fixed. This separates the benefit of conditioning from the quality of inference and the benefit of perception from a larger network. Randomize trial order so battery, motor temperature, and floor wear do not align with one condition.</p>
+<p>Define success before collecting results: distance without fall, velocity-tracking error, energy per meter, peak impact, foot slip, and recovery time. A controller that travels farther by accepting damaging impacts has not dominated. Report distributions and failure videos, not only mean distance. Payload tests should normalize against hardware rating and stop at temperature or torque thresholds fixed in advance.</p>
+<p>To test latency, replay the same disturbance with adapter frequencies \(100,50,20,10,5\) Hz and controlled additional delays. Plot performance against the age of the latent actually consumed by each control step. A rate ablation distinguishes computational throughput from the adaptation representation. Also corrupt a contiguous block of history: an RNN that forgets slowly may degrade differently from a finite-window encoder.</p>
+<p>Test whether latent geometry is useful without overinterpreting it. Train a probe to predict randomized factors from \(z\), then intervene on one factor while holding others fixed. High probe accuracy shows information is decodable, not that the policy causally uses that coordinate. To test use, replace or perturb the latent and measure the action and return changes. A dimension correlated with friction can be epiphenomenal if the action head ignores it.</p>
+<p>Simulation-to-real evaluation should distinguish interpolation from extrapolation. Sample held-out combinations inside randomized ranges, then structured shifts outside one range at a time. A policy can generalize to new combinations without extrapolating any factor. Record simulator parameters and physical measurements with uncertainty; “real world” is not a single test distribution.</p>
+<p>For the vision system, construct paired scenes with identical local geometry but different appearance and paired appearances with different geometry. This checks whether the encoder uses depth structure rather than texture shortcuts. Perturb calibration, exposure, occlusion, motion blur, and camera pose. Compare action changes to the physical relevance of each perturbation. A stable action under harmless appearance change and a timely change before a real obstacle are complementary requirements.</p>
+<p>The strongest falsification of adaptation is a shifted condition where the frozen-latent policy and robust policy succeed but the adapting policy fails systematically. That outcome suggests the inferred latent drives harmful specialization. Inspect whether the history is out of distribution, whether the teacher latent was itself optimal there, and whether student-state aggregation covered the transition. The remedy may be uncertainty-aware fallback to the robust policy, broader aggregation, or a slower latent update—not simply a larger encoder.</p>
+
+<h2 id="exercises">Exercises with worked solutions</h2>
+<details><summary>1. Show nonidentifiability without excitation</summary><p>Why can zero actions not identify scalar gain \(g\)?</p><p><strong>Solution.</strong> With \(u_t=0\), every transition is \(v_{t+1}=v_t\) for all \(g\). The observation likelihood is identical, and the least-squares denominator \(\sum u_t^2\) is zero.</p></details>
+<details><summary>2. Distinguish latent adaptation from fine-tuning</summary><p>The latent changes after a slip. Did the network learn new weights?</p><p><strong>Solution.</strong> No. A fixed encoder maps the new history to a different latent in a feedforward pass. Fine-tuning would update parameters using an optimization step.</p></details>
+<details><summary>3. Compute rate staleness</summary><p>A latent updates at 10 Hz while control runs at 100 Hz. How many control decisions share one latent?</p><p><strong>Solution.</strong> Ten decisions per latent update, assuming synchronized constant rates. The oldest decision uses context nearly 0.1 seconds stale.</p></details>
+<details><summary>4. Explain student-state labeling</summary><p>Why not train the adapter only on teacher rollouts?</p><p><strong>Solution.</strong> The imperfect student visits different histories. Teacher-only regression leaves those inputs unlabeled, compounding error. DAgger-style aggregation rolls out the student and queries privileged labels there.</p></details>
+<details><summary>5. Identify a map comparison confound</summary><p>Raw depth beats a noisy map. What cannot be concluded?</p><p><strong>Solution.</strong> One cannot conclude all map-based controllers are inferior. The gap may come from the chosen mapper, noise, resolution, latency, or controller interface. Compare strong matched alternatives and report terrain-specific effects.</p></details>
+<details><summary>6. Bound the in-hand claim</summary><p>Does successful z-axis rotation establish arbitrary manipulation?</p><p><strong>Solution.</strong> No. It establishes robustness for a specified rotation task and tested objects. Arbitrary reorientation, regrasping, tool use, and long-horizon tasks require additional state, actions, rewards, and evidence.</p></details>
+
+<h2 id="limits">What this chapter establishes</h2>
+<p>Privileged learning can train a strong conditional controller in simulation; dataset aggregation can teach a deployable history or vision encoder on the states it will visit; feedforward latent adaptation can respond rapidly without weight updates; and direct perception can preserve task-relevant evidence lost by a mapping bottleneck. These results are task- and system-specific. General robot intelligence still depends on simulation fidelity, reward validity, coverage, runtime constraints, and repeated real-world evaluation.</p>
+<!-- BOOK-CONTENT-END --></article><nav class="page-turn" aria-label="Chapter navigation"><a rel="prev" href="lecture-16-autonomous-learning.html">Previous available chapter</a><a href="index.html">Lecture index</a><a rel="next" href="lecture-18-q-learning-tutorial.html">Next available chapter</a></nav></main></div>
+<footer class="site-footer">Independent study notes. Stanford course recordings supply the topic sequence; added explanations and teaching constructions are separately attributed. Complete local reading edition; source and validation boundaries are recorded in this repository.</footer></body></html>

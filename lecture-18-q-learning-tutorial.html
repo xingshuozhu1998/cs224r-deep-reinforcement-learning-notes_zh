@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="book-content-sha256" content="989abeaa422df27b3593b6265979f0313828d8b853a3eef09071242a341963b9"><title>Q-learning from Bellman equations to stable function approximation · CS224R</title>
+<link rel="stylesheet" href="assets/book.css"><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],processEscapes:true},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="assets/mathjax-tex-svg.js"></script><script defer src="assets/book.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html">CS224R · Spring 2025</a><nav class="course-nav" aria-label="Book"><a href="index.html">Lectures</a><a href="source-map.html">Source map</a><a href="references.html">References</a><a href="numerical-lab.html">Numerical lab</a></nav></header>
+<div class="layout"><aside class="toc" id="chapter-toc" aria-label="On this page"><h2>On this page</h2></aside><main id="main">
+<div class="reading-tools" aria-label="Reading controls"><button id="theme-toggle" aria-pressed="false">Light theme</button><button id="text-toggle" aria-pressed="false">Larger text</button><button id="solutions-toggle" aria-pressed="false">Expand solutions</button><button id="print-page">Print with solutions</button></div>
+<article id="chapter-content"><!-- BOOK-CONTENT-START --><h1>Q-learning from Bellman equations to stable function approximation</h1>
+<p class="lead">Q-learning replaces an explicit policy search with a value-estimation problem: learn how good each action is, then act greedily. The elegant tabular fixed point becomes unstable when a neural network supplies both predictions and moving targets. The practical machinery—semi-gradients, target networks, replay, robust losses, and double estimators—is a coordinated response to that feedback loop.</p>
+<p>Our running environment is a deterministic \(3\times3\) grid. State \(s=(i,j)\) is a cell; actions move up, down, left, right, or stay. Reaching the top-right goal yields \(+1\) and terminates; entering the center lava cell yields \(-1\) and terminates; other transitions yield zero. The discount is \(\gamma=0.9\). Boundary moves leave the agent in place. This tiny model lets us compute the exact quantities that a neural critic later approximates.</p>
+<p class="source-note">Based on the <a href="https://www.youtube.com/watch?v=07MQNMcxhZU">CS224R Q-learning tutorial</a> and its official tutorial slides: MDP notation, tabular fitted Q iteration, parametric critics, TD/Monte Carlo tradeoffs, semi-gradients, target networks, replay, and overestimation. The executable grid, contraction check, double-estimator calculation, and exercises are original teaching constructions. The recording ends during the ensemble discussion; DQN and SAC walkthrough slides are not presented as recorded instruction.</p>
+<p>The notation and terminal convention remain fixed throughout every calculation below.</p>
+
+<h2 id="mdp">Values condition future return on different information <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=59s">0:59</a></h2>
+<p>An infinite-horizon Markov decision process has state space \(\mathcal S\), action space \(\mathcal A\), transition law \(P(s'\mid s,a)\), reward \(r(s,a,s')\), start distribution \(\rho_0\), and \(0\leq\gamma&lt;1\). A policy \(\pi(a\mid s)\) induces return \(G_t=\sum_{k=0}^{\infty}\gamma^kR_{t+k}\). Define</p>
+\[
+V^\pi(s)=\mathbb E_\pi[G_t\mid S_t=s],\qquad
+Q^\pi(s,a)=\mathbb E_\pi[G_t\mid S_t=s,A_t=a].
+\]
+<p>The state value averages the first action under \(\pi\): \(V^\pi(s)=\sum_a\pi(a\mid s)Q^\pi(s,a)\). The advantage \(A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s)\) measures an action relative to that policy's average at the state. Therefore \(\sum_a\pi(a\mid s)A^\pi(s,a)=0\). Under a deterministic greedy optimal policy, selected optimal actions have zero advantage; nonselected optimal ties may also have zero advantage, so zero does not imply unique selection.</p>
+<p>A finite-horizon problem can use time-indexed values \(Q_t\). The tutorial suppresses time for a stationary grid and uses discounting. Distinguishing these formulations prevents a common error: a stationary table need not represent remaining-time effects in a short episodic task.</p>
+
+<h2 id="bellman">The Bellman optimality operator propagates terminal information <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=286s">4:46</a></h2>
+<p>The optimal action value is the fixed point of</p>
+\[
+(\mathcal TQ)(s,a)=\sum_{s'}P(s'\mid s,a)\left[r(s,a,s')+\gamma(1-d(s'))\max_{a'}Q(s',a')\right],
+\]
+<p>where \(d(s')\in\{0,1\}\) marks termination. The factor \(1-d\) prevents bootstrapping beyond a terminal state. Value iteration initializes \(Q_0\), then repeatedly computes \(Q_{k+1}=\mathcal TQ_k\). With bounded rewards, finite actions, and \(\gamma&lt;1\), \(\mathcal T\) is a contraction in the sup norm:</p>
+\[
+\|\mathcal TQ-\mathcal T\widetilde Q\|_\infty\leq\gamma\|Q-\widetilde Q\|_\infty.
+\]
+<p>The proof uses \(|\max_a x_a-max_a y_a|\leq\max_a|x_a-y_a|\), expectation preserving the bound, and the factor \(\gamma\). Banach's fixed-point theorem then gives a unique \(Q^\star\) and geometric convergence in the exact tabular setting. This argument does not automatically extend to nonlinear function approximation with sampled updates.</p>
+<p>Starting from zero in the grid, the first backup assigns values to actions entering goal or lava. Later backups propagate discounted information farther away. The greedy policy \(\pi^\star(s)\in\arg\max_aQ^\star(s,a)\) takes a shortest safe route. If two routes have equal discounted return, the argmax is a set; deterministic code needs a tie-breaking rule.</p>
+
+<h2 id="code">A complete tabular calculation is the first debugging oracle <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=421s">7:01</a></h2>
+<pre><code class="language-python">gamma = 0.9
+states = [(i, j) for i in range(3) for j in range(3)]
+actions = ((-1, 0), (1, 0), (0, -1), (0, 1), (0, 0))
+goal, lava = (0, 2), (1, 1)
+
+
+def step(s, a):
+    if s in (goal, lava):
+        return s, 0.0, True
+    z = (min(2, max(0, s[0] + a[0])), min(2, max(0, s[1] + a[1])))
+    reward = 1.0 if z == goal else -1.0 if z == lava else 0.0
+    return z, reward, z in (goal, lava)
+
+
+q = {(s, a): 0.0 for s in states for a in actions}
+for _ in range(200):
+    new = {}
+    for s in states:
+        for a in actions:
+            z, r, done = step(s, a)
+            continuation = max(q[z, b] for b in actions)
+            new[s, a] = r if done else r + gamma * continuation
+    error = max(abs(new[k] - q[k]) for k in q)
+    q = new
+    if error &lt; 1e-12:
+        break
+
+assert abs(max(q[(2, 0), a] for a in actions) - gamma**3) &lt; 1e-10
+assert max(q[(0, 1), a] for a in actions) == 1.0
+print(max(q[(2, 0), a] for a in actions))</code></pre>
+<p>From \((2,0)\), the shortest safe path requires four transitions, with zero reward on three and reward one on the fourth, giving \(\gamma^3=0.729\). The exponent counts discounts before the rewarded transition, not the number of moves. This exact oracle catches terminal masking, coordinate, boundary, and off-by-one errors before a neural network makes them harder to see.</p>
+
+<h2 id="function">Function approximation replaces enumeration with generalization <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1104s">18:24</a></h2>
+<p>A table grows as \(|\mathcal S||\mathcal A|\) and gives unrelated parameters to neighboring states. A critic \(Q_\theta(s,a)\) shares parameters and can generalize, but approximation couples updates: changing one state-action value can change many others.</p>
+<p>For a small discrete action set, a network commonly maps state to a vector \((Q_\theta(s,a_1),\ldots,Q_\theta(s,a_m))\). One forward pass enumerates all actions and supports an exact discrete max. For continuous actions, a critic typically consumes both \(s,a\) and returns a scalar. Computing \(\max_aQ_\theta(s,a)\) then requires optimization, sampling, or an actor network. Substituting a few samples changes the backup and adds action-selection error.</p>
+<p>Fitted Q iteration constructs supervised targets from a frozen previous critic, fits a new function, and repeats. Online Q-learning interleaves target construction and stochastic regression. In both, the target for transition \((s,a,r,s',d)\) is</p>
+\[
+y=r+\gamma(1-d)\max_{a'}Q_{\bar\theta}(s',a'),\qquad
+L(\theta)=\mathbb E[(Q_\theta(s,a)-y)^2].
+\]
+<p>The bar distinguishes target parameters from trainable online parameters. Coverage matters: regression accuracy under sampled transitions does not establish accuracy at unseen actions chosen by the max.</p>
+
+<h2 id="returns">TD and Monte Carlo exchange bias, variance, and stitching <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1262s">21:02</a></h2>
+<p>A one-step temporal-difference target bootstraps immediately. A Monte Carlo target uses the observed complete return \(G_t\). The \(n\)-step target interpolates:</p>
+\[
+G_t^{(n)}=\sum_{k=0}^{n-1}\gamma^kR_{t+k}+\gamma^n(1-d_{t+n})V_{\bar\theta}(S_{t+n}).
+\]
+<p>Short bootstrapping usually has lower sampling variance but inherits bias from an imperfect value. A complete episodic return has no bootstrap bias for the return under the behavior policy, but can have high variance and delayed learning. Calling Monte Carlo “unbiased” requires care: truncation, off-policy data, partial observability, and function-approximation optimization can reintroduce bias elsewhere.</p>
+<p>Bootstrapping enables stitching. If one trajectory reaches an intermediate state and another reaches the goal from that state, a learned value can join their evidence without observing the complete concatenated trajectory. Imitation learning only reproduces demonstrated actions and does not by itself prefer a novel recombination. Stitching is powerful when Markov state, value estimates, and data coverage are adequate; otherwise it can join incompatible histories.</p>
+<p>In the grid, an episode that stops at \((0,1)\) before the goal has Monte Carlo return zero under truncation. A critic already knowing \(V(0,1)=1\) supplies a positive TD target to its predecessor. If that critic is wrong, the same mechanism propagates the error.</p>
+
+<h2 id="targets">Semi-gradients break a destructive moving-target feedback loop <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=1980s">33:00</a></h2>
+<p>If the same network appears in \(Q_\theta(s,a)\) and target \(y_\theta\), differentiating the squared Bellman error through both sides does not implement ordinary regression to a fixed label. The target can move to reduce loss without improving the desired fixed point. A semi-gradient applies stop-gradient to the target:</p>
+\[
+\nabla_\theta L=2\,\mathbb E[(Q_\theta(s,a)-y)\nabla_\theta Q_\theta(s,a)].
+\]
+<p>A target network \(Q_{\bar\theta}\) makes the label change more slowly. A hard update sets \(\bar\theta\gets\theta\) every \(K\) optimizer steps. A soft update uses \(\bar\theta\gets\eta\theta+(1-\eta)\bar\theta\), with small \(0&lt;\eta\leq1\). Libraries disagree about whether the symbol \(\tau\) denotes the new-weight fraction or the retention fraction; write the equation, not just the name.</p>
+<p>Gradient clipping bounds an update generated by a large TD error. The Huber loss with threshold \(\delta&gt;0\) is quadratic for \(|e|\leq\delta\) and linear outside:</p>
+\[
+\ell_\delta(e)=\begin{cases}\frac12e^2,&amp;|e|\leq\delta,\\
+\delta(|e|-\frac12\delta),&amp;|e|&gt;\delta.
+\end{cases}
+\]
+<p>Huber limits the influence of outliers; clipping limits the final gradient norm. They address related but distinct parts of optimization and do not repair a systematically wrong target.</p>
+
+<h2 id="replay">Replay changes correlation, reuse, and the training distribution <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=2403s">40:03</a></h2>
+<p>A replay buffer stores transitions \((s,a,r,s',d)\) and samples minibatches across times and episodes. This reuses expensive interaction, reduces consecutive-sample correlation, and avoids training exclusively on the latest policy. A finite buffer also defines a moving empirical distribution. FIFO eviction emphasizes recent behavior; reservoir sampling approximates uniform coverage over history; prioritized replay overweights large errors and generally requires importance corrections if an unbiased replay-distribution expectation matters.</p>
+<p>Breaking temporal correlation does not remove all dependence: transitions from the same episode share conditions, and a slowly changing policy produces clusters. Random sampling is an engineering approximation to the independent supervised batches optimizers prefer.</p>
+<p>Recurrent critics require sequences, burn-in, and hidden-state reconstruction rather than shuffled single transitions. The Markov formulation assumes the state contains sufficient history. When observations are partial, pretending each frame is a state can make two identical inputs require different values.</p>
+
+<h2 id="overestimate">Maximization converts zero-mean critic noise into positive bias <a class="timestamp" href="https://www.youtube.com/watch?v=07MQNMcxhZU&amp;t=2572s">42:52</a></h2>
+<p>Suppose estimates are \(\widehat Q(a)=Q(a)+\varepsilon_a\) with \(\mathbb E\varepsilon_a=0\). In general,</p>
+\[
+\mathbb E[\max_a\widehat Q(a)]\geq\max_a\mathbb E[\widehat Q(a)]=\max_aQ(a).
+\]
+<p>The same noisy estimates select and evaluate the apparent winner, so positive errors win disproportionately. With two equal true values zero and errors independently \(+1\) or \(-1\) with equal probability, the max is \(-1\) only when both are negative and \(+1\) otherwise. Its expectation is \((-1)/4+3/4=0.5\), despite each estimate being unbiased.</p>
+<p>Double Q-learning separates selection and evaluation. One estimator chooses \(a^\star=\arg\max_aQ_A(s',a)\); another evaluates \(Q_B(s',a^\star)\). Independent errors reduce the selection-evaluation coupling. Deep variants use online parameters for selection and target parameters for evaluation. This can reduce overestimation without guaranteeing zero bias: networks share data, features, and update history.</p>
+<p>Critic ensembles can estimate disagreement and use a minimum or lower confidence statistic for pessimism, especially under offline distribution shift. The minimum introduces downward bias and correlated ensemble members may understate epistemic uncertainty. Ensemble size, diversity mechanism, and target reduction are hyperparameters to validate, not a theorem that more critics always help.</p>
+
+<h2 id="workflow">The full learning loop couples collection, regression, and policy change</h2>
+<p>One iteration begins by acting with an exploration policy, often an epsilon-greedy mixture in the discrete case. With probability (1-epsilon), choose an action maximizing the online critic; with probability (epsilon), sample another action. Store the resulting transition. Sample a replay minibatch, build terminal-masked targets with the target critic, minimize a robust TD loss on the online critic, and update the target parameters. Policy improvement occurs implicitly because the next greedy action uses the changed critic.</p>
+<p>This ordering exposes three clocks: environment steps, gradient steps, and target updates. Their ratio matters. Many gradient steps per new transition can overfit a narrow buffer and amplify bootstrap errors. Too few discard the sample-efficiency benefit of replay. A target copied too often tracks online noise; copied too rarely becomes stale. State these clocks in experiment reports because “one training step” is otherwise ambiguous.</p>
+<p>Exploration also changes the object being learned. Off-policy Q-learning targets the optimal greedy value while collecting under another behavior policy, provided the data and update conditions cover relevant state-action pairs in the tabular convergence setting. With a neural critic, finite replay, and greedy maximization, that asymptotic result does not guarantee stability. The behavior policy must visit actions whose relative values matter. In the grid, an agent that never moves upward cannot learn the upper route merely by repeatedly fitting its observed transitions.</p>
+<p>Separate truncation from termination. A time limit may stop data collection without indicating that the environment entered an absorbing terminal state. If a wrapper reports both flags, mask the bootstrap for genuine termination and decide deliberately how to treat truncation based on the continuing-task model. Treating every timeout as terminal biases values downward near the limit; bootstrapping through a genuine failure can inflate them.</p>
+<p>Reward scale determines target and gradient scale. Clipping rewards can stabilize training but changes the optimized return when reward magnitude carries meaning. Normalize observations using training statistics, and freeze or update those statistics consistently across online and target paths. A critic can fail because its inputs drift even when Bellman code is correct.</p>
+<p>For continuous action spaces, an actor \(\pi_\phi(s)\) supplies an approximate maximizer and is trained to increase \(Q_\theta(s,\pi_\phi(s))\). This yields an actor-critic method rather than a literal enumeration-based Q learner. Stochastic actors such as SAC add entropy and integrate or sample actions. The critic lessons remain: target separation, replay support, bootstrap bias, and overestimation still govern the learning signal.</p>
+<p>A minimal reproducibility record should include environment version, terminal semantics, reward transformation, network architecture, optimizer, exploration schedule, buffer capacity and warm-up, batch size, update-to-data ratio, target-update equation and cadence, loss threshold, gradient clip, evaluation policy, and random seeds. Omitting any of these can explain a failed reproduction more readily than a novel algorithmic effect.</p>
+<p>Keep a random-policy and a tabular oracle for small environments. The random baseline catches rewards or observations that make the task trivial, while the oracle gives exact values and reachable performance. For image-based versions of the same grid, compare the neural critic with the oracle after mapping frames back to known cells. This separates representation failure from Bellman-update failure. Also evaluate without exploration noise: training return under epsilon-greedy behavior and greedy deployment return answer different questions.</p>
+
+<h2 id="diagnostics">A stable critic needs behavioral diagnostics, not loss alone</h2>
+<p>Track mean and quantiles of predicted Q, TD error, target value, reward, gradient norm, action gap, and terminal fraction. Compare predicted start-state value with empirical evaluation return. A falling TD loss can coexist with exploding values if predictions and targets drift together.</p>
+<p>Run controlled ablations against the exact grid: remove terminal masking, differentiate through the target, eliminate replay, synchronize the target every step, and replace double evaluation with a single max. Each should produce an expected signature. On larger tasks, evaluate several seeds and plot learning against real environment steps as well as optimizer updates.</p>
+<p>Coverage audits are essential. Bin replay by state region and action; probe critic uncertainty or disagreement outside dense support; inspect which actions the greedy policy selects there. A high value attached to an unseen action is a request for evidence, not proof of a discovery.</p>
+
+<h2 id="exercises">Exercises with worked solutions</h2>
+<details><summary>1. Relate value and advantage</summary><p>Show that the policy-weighted advantage has expectation zero.</p><p><strong>Solution.</strong> \(\sum_a\pi(a|s)A^\pi(s,a)=\sum_a\pi(a|s)Q^\pi(s,a)-V^\pi(s)\sum_a\pi(a|s)=V^\pi(s)-V^\pi(s)=0\).</p></details>
+<details><summary>2. Compute a terminal target</summary><p>A transition gives reward one and terminates. With \(\gamma=0.9\) and next maximum 20, what is the correct target?</p><p><strong>Solution.</strong> \(y=1+0.9(1-1)20=1\). Bootstrapping to 19 would leak value beyond termination.</p></details>
+<details><summary>3. Compute a three-step return</summary><p>Rewards are \(0,0,1\), the state after three steps is nonterminal with value 2, and \(\gamma=0.9\). Find \(G_t^{(3)}\).</p><p><strong>Solution.</strong> \(0+0.9(0)+0.9^2(1)+0.9^3(2)=0.81+1.458=2.268\).</p></details>
+<details><summary>4. Apply a soft target update</summary><p>Online scalar weight is 10, target weight is 2, and new-weight fraction \(\eta=0.05\). Find the updated target.</p><p><strong>Solution.</strong> \(\bar\theta'=0.05(10)+0.95(2)=2.4\). Stating the convention avoids confusing this with 9.6.</p></details>
+<details><summary>5. Verify max bias</summary><p>Reproduce the two-action \(\pm1\) example.</p><p><strong>Solution.</strong> Four equally likely pairs are \((-1,-1),(-1,1),(1,-1),(1,1)\). Their maxima are \(-1,1,1,1\), averaging \(0.5\), while each action's expected estimate is zero.</p></details>
+<details><summary>6. Distinguish clipping and Huber loss</summary><p>Why might both be used?</p><p><strong>Solution.</strong> Huber changes how each TD residual contributes before aggregation, becoming linear for outliers. Gradient clipping bounds the resulting parameter-gradient vector, including amplification from network Jacobians. Neither corrects target bias.</p></details>
+
+<h2 id="limits">What this chapter establishes</h2>
+<p>Exact Bellman iteration is a contraction in the discounted tabular setting. Neural Q-learning converts that fixed point into repeated regression under changing data and targets. TD enables low-variance stitching but propagates approximation error; replay improves reuse and mixing but defines its own distribution; target networks and semi-gradients slow feedback; robust optimization limits outliers; and double estimators reduce maximization bias. These mechanisms make learning tractable, but only coverage, evaluation returns, and diagnostic tests establish whether a critic is useful.</p>
+<!-- BOOK-CONTENT-END --></article><nav class="page-turn" aria-label="Chapter navigation"><a rel="prev" href="lecture-17-advancing-robot-intelligence.html">Previous available chapter</a><a href="index.html">Lecture index</a><a rel="next" href="lecture-19-frontiers-and-research.html">Next available chapter</a></nav></main></div>
+<footer class="site-footer">Independent study notes. Stanford course recordings supply the topic sequence; added explanations and teaching constructions are separately attributed. Complete local reading edition; source and validation boundaries are recorded in this repository.</footer></body></html>

@@ -1,0 +1,184 @@
+{
+  "checked_at_utc": "2026-09-26T07:24:28.506130+00:00",
+  "chapter_count": 19,
+  "diagnostic_words": 66891,
+  "coverage": "All selected recordings read; administrative material omitted; delivered content distinguished from unrecorded slides and research extensions.",
+  "parity": "Every chapter has sustained exposition, explicit assumptions, original numerical development, executable code and worked solutions. Word counts are diagnostics, not completion thresholds.",
+  "privacy_scan": {
+    "status": "passed",
+    "failures": []
+  },
+  "chapters": [
+    {
+      "chapter": "lecture-01-sequential-decisions.html",
+      "diagnostic_words": 4623,
+      "headings": 9,
+      "source_sections": 6,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 3,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-02-imitation-learning.html",
+      "diagnostic_words": 4906,
+      "headings": 10,
+      "source_sections": 7,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 5,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-03-policy-gradients.html",
+      "diagnostic_words": 3900,
+      "headings": 9,
+      "source_sections": 7,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 2,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-04-actor-critic.html",
+      "diagnostic_words": 3886,
+      "headings": 9,
+      "source_sections": 7,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 2,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-05-ppo-and-replay.html",
+      "diagnostic_words": 3577,
+      "headings": 9,
+      "source_sections": 7,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 4,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-06-q-learning.html",
+      "diagnostic_words": 3529,
+      "headings": 9,
+      "source_sections": 7,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 5,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-07-offline-learning.html",
+      "diagnostic_words": 3749,
+      "headings": 11,
+      "source_sections": 7,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 5,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-08-learning-rewards.html",
+      "diagnostic_words": 3465,
+      "headings": 11,
+      "source_sections": 8,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 7,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-09-direct-preference-optimization.html",
+      "diagnostic_words": 3486,
+      "headings": 11,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 4,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-10-reinforcement-learning-for-reasoning.html",
+      "diagnostic_words": 3518,
+      "headings": 10,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 4,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-11-model-based-planning.html",
+      "diagnostic_words": 3517,
+      "headings": 11,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 2,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-12-multitask-and-goal-conditioned-learning.html",
+      "diagnostic_words": 3543,
+      "headings": 11,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 4,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-13-meta-reinforcement-learning.html",
+      "diagnostic_words": 3503,
+      "headings": 12,
+      "source_sections": 10,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 4,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-14-exploration.html",
+      "diagnostic_words": 3039,
+      "headings": 10,
+      "source_sections": 8,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 5,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-15-hierarchical-control.html",
+      "diagnostic_words": 3058,
+      "headings": 11,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 4,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-16-autonomous-learning.html",
+      "diagnostic_words": 3304,
+      "headings": 11,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 3,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-17-advancing-robot-intelligence.html",
+      "diagnostic_words": 2651,
+      "headings": 13,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 5,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-18-q-learning-tutorial.html",
+      "diagnostic_words": 2920,
+      "headings": 12,
+      "source_sections": 8,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 4,
+      "math_code_editorial": "passed"
+    },
+    {
+      "chapter": "lecture-19-frontiers-and-research.html",
+      "diagnostic_words": 2717,
+      "headings": 11,
+      "source_sections": 9,
+      "exercise_solutions": "six worked solutions reviewed",
+      "primary_references": 5,
+      "math_code_editorial": "passed"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "title": "Autonomous learning: who resets the world?",
+  "number": 16,
+  "video_id": "rbaWQQLrzl0",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "reset",
+      "start": 5,
+      "end": 498,
+      "lecture_material": "Hidden reset intervention",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "objectives",
+      "start": 498,
+      "end": 1014,
+      "lecture_material": "Deployment and lifetime objectives",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "drift",
+      "start": 1014,
+      "end": 1345,
+      "lecture_material": "Long horizons and coverage collapse",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "backward",
+      "start": 1345,
+      "end": 1750,
+      "lecture_material": "Forward-backward RL",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "distribution",
+      "start": 1750,
+      "end": 2129,
+      "lecture_material": "Expert occupancy matching",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "evidence",
+      "start": 2129,
+      "end": 2542,
+      "lecture_material": "Benchmark and physical autonomy evidence",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "cycles",
+      "start": 2542,
+      "end": 3191,
+      "lecture_material": "Task graphs and practice proposals",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "single",
+      "start": 3191,
+      "end": 3778,
+      "lecture_material": "Single-life adaptation",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "constraints",
+      "start": 3778,
+      "end": 3938.64,
+      "lecture_material": "Safety and recovery limits",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original executable laboratory",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six original solved exercises",
+      "research_extension": "Verified EARL, MEDAL++ and single-life RL primary evidence integrated.",
+      "teaching_construction": "Original objective crossover, occupancy discriminator, intervention accounting and recovery cost derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "EARL",
+      "url": "https://arxiv.org/abs/2112.09605",
+      "supports": "Separate deployment-policy and continuing-learning evaluation."
+    },
+    {
+      "title": "MEDAL++",
+      "url": "https://proceedings.mlr.press/v229/sharma23b.html",
+      "supports": "Autonomous visual do/undo learning and demonstration-derived rewards."
+    },
+    {
+      "title": "Single-Life RL",
+      "url": "https://arxiv.org/abs/2210.08863",
+      "supports": "Single-life task completion and Q-weighted distribution matching for recovery."
+    }
+  ],
+  "limitations": [
+    "Full recording read; local ASR is not publisher captions.",
+    "Infinite-horizon average reward assumes the displayed limit exists; finite budgets remain consequential.",
+    "Reset-free and rare-reset operation are distinct.",
+    "Reward relabeling never reverses recorded physical transitions.",
+    "Recovery examples state recoverability and independent-trial assumptions.",
+    "Learned rewards and recovery policies do not establish hard safety guarantees."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "b13ca3d0ede11dc620395939b56b470ea3def494bd6eddd3bb695d5bcfaecf5d",
+    "audio_duration": 3943.7866875,
+    "segment_count": 136,
+    "last_segment_end": 3938.64
+  },
+  "checks": {
+    "prose_diagnostic_words": 3304,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 49 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": "survival 0.367695\nexpected completion costs 10.0 3.111111111111111\n"
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "editorial_review": "Full recording and primary sources reviewed; finite lifetime objectives, occupancy discriminator, reset accounting, physical transition direction and six solved exercises checked.",
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json"
+  }
+}

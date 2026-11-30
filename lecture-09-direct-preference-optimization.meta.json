@@ -1,0 +1,222 @@
+{
+  "title": "Direct preference optimization: learning a policy through its implied rewards",
+  "number": 9,
+  "video_id": "XKLGuwvSKvI",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "instruction",
+      "start": 65,
+      "end": 785,
+      "lecture_material": "Pretraining, instruction tuning, scaling context and limitations.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "gradient",
+      "start": 785,
+      "end": 1245,
+      "lecture_material": "Expected reward, log derivative and sequence sampling.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "reward",
+      "start": 1245,
+      "end": 1788,
+      "lecture_material": "Preference data, Bradley-Terry reward fitting and discrete bottleneck.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "kl",
+      "start": 1788,
+      "end": 2153,
+      "lecture_material": "Reference KL penalty, sample log-ratio sign and noisy preferences.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "optimum",
+      "start": 2326,
+      "end": 2436,
+      "lecture_material": "Closed-form regularized optimal policy.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "dpo",
+      "start": 2436,
+      "end": 2720,
+      "lecture_material": "Reward reparameterization and same-prompt partition cancellation.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "mechanics",
+      "start": 2720,
+      "end": 2979,
+      "lecture_material": "DPO gradient, beta and relation to explicit RLHF.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "implementation",
+      "start": 2979,
+      "end": 3301,
+      "lecture_material": "Sampling stages, preference training and method comparison; added implementation contract.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "limits",
+      "start": 3301,
+      "end": 3765.39,
+      "lecture_material": "Feedback, short versus long-term preferences, reward hacking and personalization.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six fully solved original exercises.",
+      "research_extension": "Verified primary DPO and historical tuning sources; exact assumptions explicit.",
+      "teaching_construction": "Original finite distribution derivations, counterexample, numerical code and exercises.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "Instruction tuning",
+      "url": "https://arxiv.org/abs/2109.01652",
+      "supports": "Primary abstract context; no universal formatting-only claim."
+    },
+    {
+      "title": "InstructGPT",
+      "url": "https://arxiv.org/html/2203.02155v1",
+      "supports": "Historical methods verified in primary text."
+    },
+    {
+      "title": "Direct Preference Optimization",
+      "url": "https://arxiv.org/html/2305.18290v3",
+      "supports": "Main equations4-7, exact KL optimum and support/cancellation assumptions; appendix inspected; gradient independently differentiated."
+    },
+    {
+      "title": "Scaling Laws for Reward Model Overoptimization",
+      "url": "https://arxiv.org/abs/2210.10760",
+      "supports": "Primary abstract controlled proxy-overoptimization setting, no universal threshold claim."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "instruction",
+      "symbols": "x,y,T,pi_theta,theta",
+      "check": "Defined locally before use; probability support, fixed reference and normalization assumptions stated."
+    },
+    {
+      "section": "gradient",
+      "symbols": "r,d,J,b,p,z",
+      "check": "Defined locally before use; probability support, fixed reference and normalization assumptions stated."
+    },
+    {
+      "section": "reward",
+      "symbols": "y_w,y_l,phi",
+      "check": "Defined locally before use; probability support, fixed reference and normalization assumptions stated."
+    },
+    {
+      "section": "kl",
+      "symbols": "q,beta,J_beta,KL",
+      "check": "Defined locally before use; probability support, fixed reference and normalization assumptions stated."
+    },
+    {
+      "section": "optimum",
+      "symbols": "Z,pi_star",
+      "check": "Defined locally before use; probability support, fixed reference and normalization assumptions stated."
+    },
+    {
+      "section": "dpo",
+      "symbols": "m_theta,L_DPO,r_pi",
+      "check": "Defined locally before use; probability support, fixed reference and normalization assumptions stated."
+    },
+    {
+      "section": "mechanics",
+      "symbols": "ell,m",
+      "check": "Defined locally before use; probability support, fixed reference and normalization assumptions stated."
+    }
+  ],
+  "limitations": [
+    "Entire recording read; local machine transcription is not publisher captions.",
+    "Discrete sampling blocks naive pathwise backpropagation but does not make the expected objective inherently nondifferentiable.",
+    "Reward scale and additive prompt offset are distinguished.",
+    "Exact distribution optimum need not be representable or reached by a neural optimizer.",
+    "Finite-data DPO is not a universal hard KL guarantee or monotone increase of every preferred response probability.",
+    "Original three-response counterexample isolates missing comparison coverage.",
+    "Sequence likelihood uses sums; length averaging changes the objective.",
+    "Historical preference results do not certify current products or all human preferences."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "6f2cc774db877f03f07d345fa0d12f6646c4c924780ea576802a62b2286877e9",
+    "audio_duration": 3770.7465,
+    "segment_count": 130,
+    "last_segment_end": 3765.39
+  },
+  "checks": {
+    "prose_diagnostic_words": 3486,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 95 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; SFT limitations, score identity, KL nonnegativity and gradient cancellation, exact optimum, DPO support and pair cancellation, finite-data counterexample and six worked exercises checked."
+  }
+}

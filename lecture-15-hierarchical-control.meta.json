@@ -1,0 +1,191 @@
+{
+  "title": "Hierarchical control: compose skills without losing the task",
+  "number": 15,
+  "video_id": "iKWYLSVAtfM",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "horizon",
+      "start": 5,
+      "end": 276,
+      "lecture_material": "Long horizon failure",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "execution",
+      "start": 276,
+      "end": 775,
+      "lecture_material": "Two-level execution",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "benefits",
+      "start": 775,
+      "end": 1164,
+      "lecture_material": "Sources of hierarchical benefit",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "representation",
+      "start": 1164,
+      "end": 1540,
+      "lecture_material": "Intermediate representations",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "interfaces",
+      "start": 1569,
+      "end": 2334,
+      "lecture_material": "Supervision and skill compatibility",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "switching",
+      "start": 2344,
+      "end": 2711,
+      "lecture_material": "Termination and periodic replanning",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "language",
+      "start": 2776,
+      "end": 3345,
+      "lecture_material": "Language imitation and DAgger",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "images",
+      "start": 3345,
+      "end": 3928,
+      "lecture_material": "Image goals and unified reasoning",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "rl",
+      "start": 3928,
+      "end": 4166.74,
+      "lecture_material": "Hierarchical RL and unsupervised skills",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original executable laboratory",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six solved exercises",
+      "research_extension": "Verified primary hierarchical imitation and RL sources integrated.",
+      "teaching_construction": "Original semi-Markov target, interface probability, reliability and latency derivations.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "Yell At Your Robot",
+      "url": "https://arxiv.org/abs/2403.12910",
+      "supports": "High-level language corrections and iterative supervised adaptation."
+    },
+    {
+      "title": "SuSIE",
+      "url": "https://arxiv.org/abs/2310.10639",
+      "supports": "Image-editing subgoals and goal-conditioned robotic execution."
+    },
+    {
+      "title": "HIRO",
+      "url": "https://arxiv.org/abs/1805.08296",
+      "supports": "Off-policy correction for changing low-level goal semantics."
+    },
+    {
+      "title": "DIAYN",
+      "url": "https://arxiv.org/abs/1802.06070",
+      "supports": "Unsupervised distinguishable skills and downstream composition."
+    }
+  ],
+  "limitations": [
+    "Full recording read; local ASR is not publisher captions.",
+    "Semi-Markov target is an original mathematical extension of lecture execution logic.",
+    "Conditional success products do not require independence but require actual reached distributions.",
+    "Recorded research-status remarks are historical, not a current exhaustive survey.",
+    "High-level language corrections cannot create absent low-level capabilities."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "44d5c7b5f5a84a53e1de6959601be7017a298ef232cff418ee9c33d231a1b565",
+    "audio_duration": 4172.149875,
+    "segment_count": 148,
+    "last_segment_end": 4166.74
+  },
+  "checks": {
+    "prose_diagnostic_words": 3058,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 41 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": "two-step target 5.85; interface repair improves 0.513 to 0.7695\n"
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "editorial_review": "Full recording and primary sources reviewed; semi-Markov duration, conditional handoff probabilities, skill terminal masks, latency and six solved exercises checked.",
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json"
+  }
+}

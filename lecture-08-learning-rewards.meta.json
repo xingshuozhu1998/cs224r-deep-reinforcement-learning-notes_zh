@@ -1,0 +1,231 @@
+{
+  "title": "Learning rewards: specify the outcome, then test what optimization finds",
+  "number": 8,
+  "video_id": "PDIxDhA9Z6Y",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "luck",
+      "start": 123,
+      "end": 459,
+      "lecture_material": "IQL action variability versus environmental luck.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "cql",
+      "start": 459,
+      "end": 1486.13,
+      "lecture_material": "Conservative penalty, data-action protection, proposal entropy, log-sum-exp and application context.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "specification",
+      "start": 1489,
+      "end": 1694,
+      "lecture_material": "Reward specification, proxies and alternatives to demonstrations.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "classifier",
+      "start": 1694,
+      "end": 2029,
+      "lecture_material": "Goal examples, classifier exploitation and policy-visited negatives.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "balance",
+      "start": 2029,
+      "end": 2706,
+      "lecture_material": "Class balancing, false negatives, adversarial connection and regularization.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "preferences",
+      "start": 2706,
+      "end": 3138,
+      "lecture_material": "Trajectory preferences, sigmoid model and fitting objective.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "identification",
+      "start": 3138,
+      "end": 3464,
+      "lecture_material": "Ranking pairs, shared starting contexts and online preference loop.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "language",
+      "start": 3464,
+      "end": 3952.82,
+      "lecture_material": "Language-model pipeline, AI feedback, alternative supervision and asymmetric self-play.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original mechanism checks.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six fully worked original exercises.",
+      "research_extension": "Primary-source mathematical clarification, historical methods and explicitly qualified guarantees.",
+      "teaching_construction": "Original warehouse models, complete derivations, counterexamples and tested calculations.",
+      "evidence_class": "recording plus original teaching and verified primary context"
+    }
+  ],
+  "references": [
+    {
+      "title": "Conservative Q-Learning",
+      "url": "https://arxiv.org/pdf/2006.04779",
+      "supports": "Penalty equation4 and qualified bounds verified in full primary paper."
+    },
+    {
+      "title": "VICE",
+      "url": "https://arxiv.org/abs/1805.11686",
+      "supports": "Primary abstract supports event examples; no full-algorithm claim."
+    },
+    {
+      "title": "Generative Adversarial Nets",
+      "url": "https://arxiv.org/html/1406.2661v1",
+      "supports": "Proposition1 optimal discriminator derivation checked."
+    },
+    {
+      "title": "Deep RL from Human Preferences",
+      "url": "https://arxiv.org/html/1706.03741v4",
+      "supports": "Segment-score likelihood and cross-entropy equations checked."
+    },
+    {
+      "title": "InstructGPT",
+      "url": "https://arxiv.org/html/2203.02155v1",
+      "supports": "Methods pipeline and ranking-pair correlation checked."
+    },
+    {
+      "title": "Constitutional AI",
+      "url": "https://arxiv.org/abs/2212.08073",
+      "supports": "Abstract-level AI feedback context."
+    },
+    {
+      "title": "Asymmetric Self-Play",
+      "url": "https://arxiv.org/abs/1703.05407",
+      "supports": "Primary identity and abstract-level automatic curriculum context."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "cql",
+      "symbols": "D,b,Q_phi,alpha,nu,q,T,H,Z,C,KL",
+      "check": "Locally defined before derivation; density, return and sign conventions stated."
+    },
+    {
+      "section": "classifier",
+      "symbols": "D_theta,s,theta",
+      "check": "Locally defined before derivation; density, return and sign conventions stated."
+    },
+    {
+      "section": "balance",
+      "symbols": "p_plus,p_minus,eta,D_star,u,v,c,p_fail",
+      "check": "Locally defined before derivation; density, return and sign conventions stated."
+    },
+    {
+      "section": "preferences",
+      "symbols": "tau_w,tau_l,r_theta,R_theta,Delta,sigma,T,ell,f,theta",
+      "check": "Locally defined before derivation; density, return and sign conventions stated."
+    },
+    {
+      "section": "identification",
+      "symbols": "K",
+      "check": "Locally defined before derivation; density, return and sign conventions stated."
+    },
+    {
+      "section": "language",
+      "symbols": "x,y",
+      "check": "Locally defined before derivation; density, return and sign conventions stated."
+    }
+  ],
+  "limitations": [
+    "Full recording read; local transcription is not publisher captions.",
+    "CQL lower bounds require theoretical assumptions and are not universal neural certificates.",
+    "Global class balancing alone does not imply score at least one half at every true-success state; exact density-ratio counterexample provided.",
+    "Adversarial source labels are not true success labels.",
+    "Pairwise rankings do not uniquely identify cardinal rewards or per-step offsets.",
+    "Historical language-model training example is not asserted as a current universal pipeline.",
+    "Finite checks establish numerical mechanisms, not outcome validity."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "65522356529273a0651a74da52c724001627afa520313094141f018c01905c15",
+    "audio_duration": 3958.15475,
+    "segment_count": 134,
+    "last_segment_end": 3952.82
+  },
+  "checks": {
+    "prose_diagnostic_words": 3465,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 82 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; CQL entropy derivation, density-ratio correction, preference gradients, ranking dependence and six worked exercises checked."
+  }
+}

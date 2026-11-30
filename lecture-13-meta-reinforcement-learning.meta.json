@@ -1,0 +1,203 @@
+{
+  "title": "Meta-reinforcement learning: learn how to infer, explore and adapt",
+  "number": 13,
+  "video_id": "wSiyEpvoGkA",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "adaptation",
+      "start": 162,
+      "end": 737,
+      "lecture_material": "Motivation, transfer and few-shot learning",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "active",
+      "start": 737,
+      "end": 1225,
+      "lecture_material": "Exploration and adaptation data",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "memory",
+      "start": 1225,
+      "end": 1490,
+      "lecture_material": "Context policies and memory across episodes",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "training",
+      "start": 1490,
+      "end": 1880,
+      "lecture_material": "Meta-training and test-time adaptation procedure",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "architectures",
+      "start": 1880,
+      "end": 2355,
+      "lecture_material": "RNN, attention, set encoders and maze experiments",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "compute",
+      "start": 2355,
+      "end": 2524,
+      "lecture_material": "Test-time computation and MRT",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "belief",
+      "start": 2524,
+      "end": 2946,
+      "lecture_material": "Task inference and POMDP interpretation",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "pearl",
+      "start": 2946,
+      "end": 3254,
+      "lecture_material": "Probabilistic context and off-policy meta-training",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "coupling",
+      "start": 3254,
+      "end": 3754,
+      "lecture_material": "Coupled exploration and exploitation difficulty",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "posterior",
+      "start": 3754,
+      "end": 4145.2,
+      "lecture_material": "Posterior sampling and information-seeking limits",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original finite inference diagnostics",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six original solved exercises",
+      "research_extension": "Verified RL2, SNAIL, PEARL and MRT primary sources.",
+      "teaching_construction": "Original posterior arithmetic, budget comparison, corridor value of information and diagnostics.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "RL2: Fast Reinforcement Learning via Slow Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1611.02779",
+      "supports": "Recurrent adaptation using within-task interaction history."
+    },
+    {
+      "title": "A Simple Neural Attentive Meta-Learner",
+      "url": "https://arxiv.org/abs/1707.03141",
+      "supports": "Attention-based meta-learning architecture."
+    },
+    {
+      "title": "Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables",
+      "url": "https://proceedings.mlr.press/v97/rakelly19a.html",
+      "supports": "Probabilistic context inference and separate context/control replay."
+    },
+    {
+      "title": "Optimizing Test-Time Compute via Meta Reinforcement Fine-Tuning",
+      "url": "https://arxiv.org/abs/2503.07572",
+      "supports": "2025 test-time compute and meta-reinforcement fine-tuning context."
+    }
+  ],
+  "limitations": [
+    "Full recording read; local ASR is not publisher captions.",
+    "MRT is a 2025 work; the slide label ICML 2019 is incorrect.",
+    "Fast adaptation and meta-training sample efficiency are separate quantities.",
+    "Belief-state MDP exists even though physical observations alone need not be Markov.",
+    "Lucky success can inform later episodes but does not itself teach sign reading.",
+    "Set context and sequence replay require different data contracts.",
+    "Posterior sampling is not universally optimal information gathering.",
+    "Probe budget example compares two explicitly specified irreversible-commitment strategies."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "619d2da5ce7577c1167a9710c1fe1eed7e617f4563389011f8f3cc63fa711231",
+    "audio_duration": 4150.299875,
+    "segment_count": 144,
+    "last_segment_end": 4145.2
+  },
+  "checks": {
+    "prose_diagnostic_words": 3503,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 39 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; task memory boundaries, belief updates, pre-commitment budget comparison, posterior-sampling information counterexample and six solved exercises checked."
+  }
+}

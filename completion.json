@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "chapter_count": 19,
+  "completed_at_utc": "2026-09-26T07:26:36.637591+00:00",
+  "format": "local HTML only",
+  "source_coverage": "All 19 selected recordings; locally generated ASR read and primary materials integrated.",
+  "editorial_evidence": "editorial-validation.json",
+  "reader_evidence": "reader-validation.json",
+  "numerical_evidence": "numerical-validation.json",
+  "interactive_evidence": "interactive-validation.json",
+  "lab_test_groups_passed": 43,
+  "embedded_examples_passed": 19,
+  "limitations": [
+    "Independent educational work, not an official Stanford textbook.",
+    "ASR can contain recognition errors; technical claims were checked against available primary materials.",
+    "Finite numerical experiments do not reproduce neural or hardware benchmarks."
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "video_id": "Hp1WBWghrak",
+  "title": "Advancing robot intelligence with adaptation and privileged learning",
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "6f13a2ba4643796ebd41507d2e4fd92addacdecedee01ff97717448db7de7f61",
+    "audio_duration": 2988.1386875,
+    "segment_count": 103,
+    "last_segment_end": 2982.99
+  },
+  "transcription_model": "Systran/faster-whisper-small.en",
+  "audio_duration_seconds": 2982.99,
+  "source_uncertainties": [
+    "The guest's imitation/RL comparison is treated as an empirical pattern rather than a definition; off-policy RL is possible.",
+    "Learned latent coordinates are not assigned physical semantics without intervention evidence.",
+    "In-hand rotation claims are bounded to the demonstrated axis/task.",
+    "The final future-looking segment is explicitly labeled speculative."
+  ],
+  "sections": [
+    {
+      "section": "Successful RL needs an objective and scalable evaluation",
+      "start": 5.2,
+      "end": 500.0,
+      "lecture_material": "Imitation/RL comparison and enabling conditions.",
+      "research_extension": "Definitions qualified with counterexamples.",
+      "teaching_construction": "Reward specification boundary.",
+      "evidence_class": "source-grounded with explicit qualification"
+    },
+    {
+      "section": "RMA first trains a policy with privileged physics",
+      "start": 500.0,
+      "end": 960.8,
+      "lecture_material": "Privileged factors, base policy and hardware demonstrations.",
+      "research_extension": "Primary RMA paper integrated.",
+      "teaching_construction": "Formal two-phase model.",
+      "evidence_class": "source-grounded with formal completion"
+    },
+    {
+      "section": "Control-sufficient adaptation is weaker than physical identification",
+      "start": 960.8,
+      "end": 1104.0,
+      "lecture_material": "Latent analysis and comparison baselines.",
+      "research_extension": "Identifiability boundary.",
+      "teaching_construction": "Scalar gain derivation.",
+      "evidence_class": "source-grounded with original derivation"
+    },
+    {
+      "section": "A history encoder distills privileged behavior on student states",
+      "start": 1104.0,
+      "end": 1275.4,
+      "lecture_material": "Adaptation, system ID, fine-tuning and distillation.",
+      "research_extension": "DAgger occupancy logic.",
+      "teaching_construction": "Executable gain adapter.",
+      "evidence_class": "source-grounded with tested code"
+    },
+    {
+      "section": "The deployed system can adapt at a slower rate than it controls",
+      "start": 779.2,
+      "end": 1275.4,
+      "lecture_material": "100 Hz policy and 10 Hz deployment adapter.",
+      "research_extension": "Hybrid-rate limitations.",
+      "teaching_construction": "Staleness analysis.",
+      "evidence_class": "source-grounded with systems qualification"
+    },
+    {
+      "section": "Vision is valuable when contact arrives too late",
+      "start": 1275.4,
+      "end": 1970.9,
+      "lecture_material": "Need for vision, map bottleneck and direct coupling.",
+      "research_extension": "Primary visual-locomotion evidence.",
+      "teaching_construction": "Conditional map comparison.",
+      "evidence_class": "source-grounded with primary research"
+    },
+    {
+      "section": "Privileged terrain teaches a deployable depth policy",
+      "start": 1970.9,
+      "end": 2299.9,
+      "lecture_material": "Two-phase vision training and baseline results.",
+      "research_extension": "Student-state distillation analysis.",
+      "teaching_construction": "Latent-contract diagnostics.",
+      "evidence_class": "source-grounded with explicit qualification"
+    },
+    {
+      "section": "The same principle transfers to in-hand rotation within a bounded task",
+      "start": 2299.9,
+      "end": 2534.4,
+      "lecture_material": "Object rotation, contact and generalization.",
+      "research_extension": "Primary rotation paper integrated.",
+      "teaching_construction": "Claim-scope boundary.",
+      "evidence_class": "source-grounded with primary research"
+    },
+    {
+      "section": "General-purpose manipulation remains an open systems problem",
+      "start": 2534.4,
+      "end": 2982.99,
+      "lecture_material": "Humanoids, simulation, rewards and future outlook.",
+      "research_extension": "Reliability-evidence boundary.",
+      "teaching_construction": "Speculation separated from results.",
+      "evidence_class": "source-grounded with explicit speculation label"
+    },
+    {
+      "section": "Diagnostics, exercises and limits",
+      "start": null,
+      "end": null,
+      "lecture_material": "No additional recording span claimed.",
+      "research_extension": "Research findings synthesized.",
+      "teaching_construction": "Audit and six original worked exercises.",
+      "evidence_class": "original teaching construction"
+    }
+  ],
+  "references": [
+    {
+      "title": "CS224R lecture 17 recording",
+      "url": "https://www.youtube.com/watch?v=Hp1WBWghrak",
+      "supports": "Delivered topic order, demonstrations and caveats."
+    },
+    {
+      "title": "CS224R lecture 17 slides",
+      "url": "https://cs224r.stanford.edu/slides/17_rl_for_robotics.pdf",
+      "supports": "Architectures, rates and experiment figures."
+    },
+    {
+      "title": "RMA: Rapid Motor Adaptation for Legged Robots",
+      "url": "https://arxiv.org/abs/2107.04034",
+      "supports": "Privileged policy and history adaptation design."
+    },
+    {
+      "title": "Legged Locomotion in Challenging Terrains using Egocentric Vision",
+      "url": "https://proceedings.mlr.press/v205/agarwal23a.html",
+      "supports": "Direct vision-control training and terrain comparisons."
+    },
+    {
+      "title": "In-Hand Object Rotation via Rapid Motor Adaptation",
+      "url": "https://arxiv.org/abs/2210.04887",
+      "supports": "Proprioceptive adaptation for object rotation."
+    }
+  ],
+  "symbol_ledger": [
+    {
+      "symbol": "o_t,a_t,e_t,z_t,h_t",
+      "first_section": "opening",
+      "definition": "Observation, action, environment factors, privileged latent and history."
+    },
+    {
+      "symbol": "pi,mu,varphi,z_hat",
+      "first_section": "opening",
+      "definition": "Base policy, privileged encoder, deployment adapter and estimated latent."
+    },
+    {
+      "symbol": "gamma,r,p_sim",
+      "first_section": "rma-train",
+      "definition": "Discount, reward and simulation randomization distribution."
+    },
+    {
+      "symbol": "g,u,v",
+      "first_section": "identifiability",
+      "definition": "Scalar actuation gain, command and velocity in the teaching model."
+    }
+  ],
+  "checks": {
+    "prose_diagnostic_words": 2651,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 33 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": "0.6\n"
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "editorial_review": "Full recording and primary references reviewed; privileged learning, student occupancy, latent-versus-weight adaptation, identifiability and bounded deployment claims checked.",
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json"
+  },
+  "number": 17,
+  "editorial_status": "reviewed chapter; source and numerical checks passed"
+}

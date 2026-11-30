@@ -1,0 +1,187 @@
+{
+  "title": "Actor\u2013critic learning: predicting consequences to assign credit",
+  "number": 4,
+  "video_id": "oejFZShW9hU",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "values",
+      "start": 240,
+      "end": 934,
+      "lecture_material": "Policy-relative V, Q, advantage, expectation relationship and practice example.",
+      "research_extension": "None.",
+      "teaching_construction": "Complete two-stage warehouse grasp model and zero-mean advantage proof.",
+      "evidence_class": "definition and original exact model"
+    },
+    {
+      "section": "credit",
+      "start": 934,
+      "end": 2012,
+      "lecture_material": "Replacing sampled returns with values, actor-critic loop, advantage from a value residual.",
+      "research_extension": "None.",
+      "teaching_construction": "Conditional expectation reasoning, discount bookkeeping and branch-enumerated residuals.",
+      "evidence_class": "derivation and finite example"
+    },
+    {
+      "section": "monte-carlo",
+      "start": 2012,
+      "end": 2451,
+      "lecture_material": "Value network regression from observed future returns and reset limitations.",
+      "research_extension": "None.",
+      "teaching_construction": "Squared-loss conditional mean decomposition, trajectory-level validation and truncation limits.",
+      "evidence_class": "derivation and implementation contract"
+    },
+    {
+      "section": "bootstrap",
+      "start": 2451,
+      "end": 3125,
+      "lecture_material": "Bootstrapped targets, TD, merged trajectory example and target refresh.",
+      "research_extension": "Sutton 1988 primary TD prediction formulation.",
+      "teaching_construction": "Original merged-aisle example, terminal mask, semi-gradient distinction and exact tabular contraction proof.",
+      "evidence_class": "derivation with explicit approximation boundary"
+    },
+    {
+      "section": "multistep",
+      "start": 3125,
+      "end": 3395,
+      "lecture_material": "n-step returns and bias-variance tradeoff.",
+      "research_extension": "GAE residual formula and endpoint relationship, full primary paper section 3 equations 14-18 checked.",
+      "teaching_construction": "Exact indexed target arithmetic, uniform bootstrap-bias bound and numerical residual check.",
+      "evidence_class": "derivation and labeled research extension"
+    },
+    {
+      "section": "discount",
+      "start": 3395,
+      "end": 3614,
+      "lecture_material": "Discount and probabilistic termination interpretation; distinction from n-step horizon.",
+      "research_extension": "None.",
+      "teaching_construction": "Timing-explicit survival proof, geometric bound and physical-time conversion.",
+      "evidence_class": "original explanation of standard identities"
+    },
+    {
+      "section": "algorithm",
+      "start": 3614,
+      "end": 3804.62,
+      "lecture_material": "Full actor-critic loop and policy-evaluation recap.",
+      "research_extension": "None.",
+      "teaching_construction": "Critic gradient-bias example, executable target and GAE contract.",
+      "evidence_class": "derived finite counterexample and tested code"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Problems cover the substantive lecture topics.",
+      "research_extension": "GAE telescoping identity.",
+      "teaching_construction": "Six original worked exercises.",
+      "evidence_class": "original teaching material"
+    }
+  ],
+  "references": [
+    {
+      "title": "Sutton (1988), Learning to Predict by the Methods of Temporal Differences",
+      "url": "https://jmvidal.cse.sc.edu/library/sutton88a.pdf",
+      "supports": "Primary paper's distinction between final-outcome prediction and temporally successive predictions; full original PDF accessed."
+    },
+    {
+      "title": "Schulman et al., High-Dimensional Continuous Control Using Generalized Advantage Estimation",
+      "url": "https://arxiv.org/html/1506.02438v6",
+      "supports": "GAE residual weighting and lambda endpoints, verified section 3 equations 14-18. Chapter specifies its discounted objective separately from paper's variance-reduction discount convention."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "values",
+      "symbols": "s_t,S,a_t,A,r_t,pi,gamma,T,F_t,V_t^pi,Q_t^pi,A^pi,S,H,F",
+      "check": "Domains, reward timing, finite/continuing conditions and policy continuation defined locally; capital A advantage is superscripted to distinguish action set."
+    },
+    {
+      "section": "credit",
+      "symbols": "theta,Z_t,J_gamma,delta_t",
+      "check": "Actor parameters, score, matching discounted objective and sampled residual defined."
+    },
+    {
+      "section": "monte-carlo",
+      "symbols": "phi,V_phi,F_i_t,L_MC,M",
+      "check": "Critic parameters, episode labels and count of included state observations defined."
+    },
+    {
+      "section": "bootstrap",
+      "symbols": "y_t,d_t,phi_bar,alpha,T^pi,norm_infty",
+      "check": "Target, true-terminal indicator, frozen target parameters, step size and operator/norm defined."
+    },
+    {
+      "section": "multistep",
+      "symbols": "n,y_t^(n),e,epsilon,lambda,A_hat",
+      "check": "Reward count, bootstrap location, error bound and trace parameter defined."
+    },
+    {
+      "section": "discount",
+      "symbols": "R_max,beta,Delta_t,h",
+      "check": "Reward bound, physical inverse-time discount rate, time interval and physical delay defined."
+    }
+  ],
+  "limitations": [
+    "The full recording ends at basic actor-critic policy evaluation; PPO preview is not treated as delivered content.",
+    "Local machine transcription rather than publisher human captions.",
+    "Exact Bellman contraction does not certify arbitrary nonlinear off-policy training.",
+    "GAE is explicitly added research material, not attributed to lecture coverage.",
+    "Target lab models complete episodes and requires zero terminal value; truncated continuing rollouts need another contract.",
+    "No claim that every bootstrap target has lower variance or mean-squared error than every Monte Carlo estimate."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "6eeef1a126f0acfa3031a7ef05334931eda1286f5fd0f1709d53baecdcb0080a",
+    "audio_duration": 3809.8953125,
+    "segment_count": 127,
+    "last_segment_end": 3804.62
+  },
+  "checks": {
+    "prose_diagnostic_words": 3886,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 141 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; value/advantage definitions, target timing, terminal masks, contraction scope, target bias, GAE extension and six worked exercises reviewed."
+  }
+}

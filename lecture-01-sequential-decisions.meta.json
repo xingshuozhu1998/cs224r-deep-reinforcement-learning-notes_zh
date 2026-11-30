@@ -1,0 +1,190 @@
+{
+  "title": "Learning behavior: states, trajectories, and consequences",
+  "number": 1,
+  "video_id": "EvHRQhMX7_w",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "consequences",
+      "start": 35,
+      "end": 986,
+      "lecture_material": "Sequential decisions versus supervised prediction; indirect feedback; policy-dependent data; applications, learning from physical practice, reward and reset challenges.",
+      "research_extension": "DAgger distribution-shift framing; visuomotor policy paper's distinct training and test information.",
+      "teaching_construction": "Warehouse retrieval and reset-accounting case; separate task metrics.",
+      "evidence_class": "conceptual model and attributed empirical method"
+    },
+    {
+      "section": "state",
+      "start": 986,
+      "end": 1594,
+      "lecture_material": "States, observations, actions, trajectories, reward; dynamics and Markov property; partial information and history.",
+      "research_extension": "POMDP belief-state sufficiency, Kaelbling et al. 1998 pp. 7-9.",
+      "teaching_construction": "Three-state warehouse model; separate realized and mean reward; Bayesian grip-sensor calculation.",
+      "evidence_class": "definition and original stipulated finite model"
+    },
+    {
+      "section": "policy",
+      "start": 1594,
+      "end": 2323,
+      "lecture_material": "Robot and chatbot examples, control frequency, practical state approximations, policy networks and rollouts, histories for observation-based policies.",
+      "research_extension": "Guided policy search's supervised component and state-distribution implications.",
+      "teaching_construction": "Policy parameter q versus environment reliability eta; state-occupancy recursion and probability-mass check.",
+      "evidence_class": "mathematical derivation and method comparison"
+    },
+    {
+      "section": "objective",
+      "start": 2323,
+      "end": 2841,
+      "lecture_material": "Stochastic world and policy, initial-state randomness, trajectory factorization, expected cumulative reward, horizon and discount.",
+      "research_extension": "No additional empirical claim.",
+      "teaching_construction": "Explicit terminal-state indexing; exact two- and three-decision delivery returns; discounted numerical check and finite/infinite horizon boundary.",
+      "evidence_class": "original derivation"
+    },
+    {
+      "section": "values",
+      "start": 2841,
+      "end": 2986,
+      "lecture_material": "Stochastic policies for exploration and representing demonstrators; value and action-value functions.",
+      "research_extension": "No additional empirical claim.",
+      "teaching_construction": "Finite-horizon Bellman derivation; nonstationary value despite identical physical state; independent numerical verification.",
+      "evidence_class": "definition and original mathematical extension"
+    },
+    {
+      "section": "algorithms",
+      "start": 2986,
+      "end": 3172.62,
+      "lecture_material": "Imitation, policy gradients, actor-critic, value methods, model-based methods; data cost, supervision, stability, action dimension and dynamics learning tradeoffs.",
+      "research_extension": "No additional empirical performance claim.",
+      "teaching_construction": "Which object each algorithm estimates in warehouse example; evaluation protocol and model omissions.",
+      "evidence_class": "conceptual comparison and experiment design"
+    },
+    {
+      "section": "implementation",
+      "start": null,
+      "end": null,
+      "lecture_material": "Extension of trajectory/objective/value topics.",
+      "research_extension": "None.",
+      "teaching_construction": "Forward and backward exact evaluator, independent path enumeration, absorbing reward and invalid-domain tests.",
+      "evidence_class": "engineering check"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original supporting material.",
+      "research_extension": "None.",
+      "teaching_construction": "Six original exercises with full reasoning: state sufficiency, trajectory probability, discounting, reward timing, belief update, experimental design.",
+      "evidence_class": "original teaching construction"
+    },
+    {
+      "section": "sources",
+      "start": null,
+      "end": null,
+      "lecture_material": "Source coverage and machine transcript limits.",
+      "research_extension": "Primary references and claim boundaries.",
+      "teaching_construction": "Explicit limits on model, numerical checks and empirical conclusions.",
+      "evidence_class": "provenance"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ross, Gordon and Bagnell (2011), A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "url": "https://proceedings.mlr.press/v15/ross11a.html",
+      "supports": "Actions alter future observation distribution; distribution shift framing. No learning guarantee imported into this chapter."
+    },
+    {
+      "title": "Levine, Finn, Darrell and Abbeel (2016), End-to-End Training of Deep Visuomotor Policies",
+      "url": "https://jmlr.org/papers/v17/15-522.html",
+      "supports": "Guided policy search connects sequential optimization and supervised learning; full state during training versus visual observations at deployment, verified in full paper introduction and notation table."
+    },
+    {
+      "title": "Kaelbling, Littman and Cassandra (1998), Planning and Acting in Partially Observable Stochastic Domains",
+      "url": "https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf",
+      "supports": "Belief distribution rather than only most likely state; sufficiency conditional on the POMDP model, verified pp. 7-9."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "state",
+      "symbols": "t,T,s_t,S,a_t,A,P(s'|s,a),U,H,D,G,P_a,W,eta,delta,rho,r,o_t,h_t,b",
+      "check": "Domains, meanings and reward units defined locally; P_a disambiguates place action from transition P."
+    },
+    {
+      "section": "policy",
+      "symbols": "tau,pi_theta,theta,q,d_t^q",
+      "check": "T actions plus terminal state; parameter vector and scalar case separated; occupancy defined before recursion."
+    },
+    {
+      "section": "objective",
+      "symbols": "mu,p_theta,R_T,gamma,J_T,alpha",
+      "check": "Initial distribution, trajectory probability, return, discount, objective and progress probability defined before use."
+    },
+    {
+      "section": "values",
+      "symbols": "V_t^pi,Q_t^pi",
+      "check": "Remaining finite horizon and terminal zero condition explicitly defined before Bellman equations."
+    }
+  ],
+  "limitations": [
+    "Local machine transcription, not publisher human captions.",
+    "Three-state dynamics and numeric parameters are original teaching constructions.",
+    "No deployed-robot performance or safety claim.",
+    "Finite-horizon evaluation does not establish neural optimization or generalization.",
+    "Training and deployment information must be distinguished; full observability is assumed only for numerical example."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "f79fffd196848d21af4feb16289e91657114ed6159380c96931703d8b34d7091",
+    "audio_duration": 3178.2186875,
+    "segment_count": 106,
+    "last_segment_end": 3172.62
+  },
+  "checks": {
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy skill validators; published HTML unchanged",
+    "prose_diagnostic_words": 4623,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 125 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "First-use definitions, finite-horizon indexing, reward timing, numerical values and source boundaries reviewed; all six major sections developed"
+  }
+}

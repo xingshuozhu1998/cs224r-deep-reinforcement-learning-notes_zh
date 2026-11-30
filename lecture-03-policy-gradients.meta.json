@@ -1,0 +1,192 @@
+{
+  "title": "Policy gradients: improving behavior from sampled consequences",
+  "number": 3,
+  "video_id": "KCAOXd4IO9o",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "online",
+      "start": 173,
+      "end": 331,
+      "lecture_material": "Online collection-update loop and return estimation.",
+      "research_extension": "None.",
+      "teaching_construction": "Warehouse tradeoff, fixed-horizon model and independent measurement considerations.",
+      "evidence_class": "definition and original case"
+    },
+    {
+      "section": "score",
+      "start": 331,
+      "end": 1281,
+      "lecture_material": "Score identity, trajectory factorization, removal of dynamics derivatives and REINFORCE update.",
+      "research_extension": "Williams 1992 primary algorithm attribution.",
+      "teaching_construction": "Explicit finite-support regularity assumptions and sign convention.",
+      "evidence_class": "mathematical derivation"
+    },
+    {
+      "section": "exact",
+      "start": 1281,
+      "end": 1861,
+      "lecture_material": "Reward-weighted imitation intuition, robot walking examples and noisy credit.",
+      "research_extension": "None.",
+      "teaching_construction": "Exact Bernoulli objective/gradient/variance; sparse-success probability; separates reward weights from full gradient vectors.",
+      "evidence_class": "original finite model"
+    },
+    {
+      "section": "causality",
+      "start": 1861,
+      "end": 2513,
+      "lecture_material": "Return-to-go and earlier versus later consequences; finite horizon.",
+      "research_extension": "None.",
+      "teaching_construction": "Conditional score-mean proof, rather than false unconditional independence claim; matching discounted time factor.",
+      "evidence_class": "original proof of standard identity"
+    },
+    {
+      "section": "baseline",
+      "start": 2513,
+      "end": 3132,
+      "lecture_material": "Baseline subtraction, expected-zero correction, average return and variance discussion.",
+      "research_extension": "Greensmith et al. 2004, baseline suboptimality; primary full paper theorem 16 context read.",
+      "teaching_construction": "Optimal scalar baseline derivation, explicit counterexample to universal variance reduction, same-batch and leave-one-out calculation.",
+      "evidence_class": "original derivations with research context"
+    },
+    {
+      "section": "implementation",
+      "start": 3132,
+      "end": 3301,
+      "lecture_material": "Surrogate loss and one backward pass.",
+      "research_extension": "None.",
+      "teaching_construction": "Stop-gradient, masking/normalization contract and exact numerical lab.",
+      "evidence_class": "implementation and tested original examples"
+    },
+    {
+      "section": "reuse",
+      "start": 3301,
+      "end": 3752.08,
+      "lecture_material": "On-policy data requirement, importance sampling, support, trajectory products and approximate action ratios.",
+      "research_extension": "None.",
+      "teaching_construction": "Exact two-outcome change-of-measure example, distinction from state occupancy approximation, variance and support limits.",
+      "evidence_class": "derivation and approximation boundary"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Problems target all substantive lecture sections.",
+      "research_extension": "None.",
+      "teaching_construction": "Six original worked problems.",
+      "evidence_class": "original teaching material"
+    }
+  ],
+  "references": [
+    {
+      "title": "Williams (1992), Simple statistical gradient-following algorithms for connectionist reinforcement learning",
+      "url": "https://doi.org/10.1007/BF00992696",
+      "supports": "Primary REINFORCE attribution and reward-weighted gradient direction; publisher metadata and abstract verified."
+    },
+    {
+      "title": "Greensmith, Bartlett and Baxter (2004), Variance Reduction Techniques for Gradient Estimates in Reinforcement Learning",
+      "url": "https://jmlr.org/papers/volume5/greensmith04a/greensmith04a.pdf",
+      "supports": "Average-reward baselines need not minimize variance; full primary paper baseline theorem context checked, without importing stationary assumptions into this finite example."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "online",
+      "symbols": "T,t,s_t,S,a_t,A,theta,pi_theta,mu,P,r_t,tau,R,p_theta,J,N",
+      "check": "Horizon/indexing, parameter independence, distributions, reward timing and episode count defined before use."
+    },
+    {
+      "section": "score",
+      "symbols": "g_hat,i,R_i,eta",
+      "check": "Sample estimate, episode indices, ascent sign and positive step size defined."
+    },
+    {
+      "section": "exact",
+      "symbols": "A,p,sigma,G",
+      "check": "Binary action, sigmoid probability and sampled gradient distinguished."
+    },
+    {
+      "section": "causality",
+      "symbols": "H_t,Z_t,F_t,gamma,F_t^gamma",
+      "check": "Pre-action history, score, future return and discount convention defined locally."
+    },
+    {
+      "section": "baseline",
+      "symbols": "b_t,Z,G_b,b_star,R_bar",
+      "check": "Conditional action independence, constant differentiation and sampling dependence distinguished."
+    },
+    {
+      "section": "implementation",
+      "symbols": "w_i_t,L_sur,stopgrad",
+      "check": "Weights and surrogate defined as fixed-batch derivative device."
+    },
+    {
+      "section": "reuse",
+      "symbols": "p,q,f,pi_old,W_theta",
+      "check": "Target and behavior measures, outcome, support and exact trajectory ratio defined."
+    }
+  ],
+  "limitations": [
+    "Machine transcription rather than publisher human captions.",
+    "The recording's broad variance-reduction language is qualified with an exact counterexample.",
+    "The baseline mean-zero identity requires appropriate action independence; self-centered finite batches are separately analyzed.",
+    "No global convergence or per-update improvement guarantee.",
+    "State occupancy omission is identified as approximation; no exact arbitrary off-policy claim.",
+    "The recording defers KL constraints; a full trust-region treatment is reserved for later chapters."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "ec9bc582dfdda8780e6fae3bdd15155776bedaf5231e4e0cbdd3d2518d5326fa",
+    "audio_duration": 3757.2053125,
+    "segment_count": 124,
+    "last_segment_end": 3752.08
+  },
+  "checks": {
+    "prose_diagnostic_words": 3900,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 132 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full transcript read. Definitions, support assumptions, causality proof, baseline counterexample, same-batch bias, importance-ratio approximation and six worked exercises reviewed."
+  }
+}

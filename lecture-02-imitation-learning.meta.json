@@ -1,0 +1,216 @@
+{
+  "title": "Imitation learning: matching actions without averaging away behavior",
+  "number": 2,
+  "video_id": "WxRDyObrm_M",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "demonstrations",
+      "start": 153,
+      "end": 458,
+      "lecture_material": "Demonstration collection, behavioral cloning and supervised conditional action prediction.",
+      "research_extension": "None.",
+      "teaching_construction": "Warehouse approach routes and explicit empirical likelihood objective.",
+      "evidence_class": "definition and stipulated model"
+    },
+    {
+      "section": "mean",
+      "start": 458,
+      "end": 890,
+      "lecture_material": "Squared-loss mean action can be invalid despite valid demonstrations.",
+      "research_extension": "None.",
+      "teaching_construction": "Exact two-mode mean, objective curvature and geometry distinction.",
+      "evidence_class": "original mathematical derivation"
+    },
+    {
+      "section": "distributions",
+      "start": 890,
+      "end": 1581,
+      "lecture_material": "Categorical, Gaussian and mixture action distributions.",
+      "research_extension": "None.",
+      "teaching_construction": "Gaussian maximum-likelihood fit and density ratio; mixture normalization and collapse boundary.",
+      "evidence_class": "definition and derivation"
+    },
+    {
+      "section": "autoregression",
+      "start": 1581,
+      "end": 2656,
+      "lecture_material": "Dependence between action dimensions, tokenization, autoregressive factorization, teacher forcing and training loss.",
+      "research_extension": "None.",
+      "teaching_construction": "Correlated route and wrist commands; invalid independent mass; quantization error bound.",
+      "evidence_class": "original finite example and general probability identity"
+    },
+    {
+      "section": "diffusion",
+      "start": 2656,
+      "end": 3293,
+      "lecture_material": "Diffusion action policies, representational expressivity, empirical robot examples and imitation versus offline RL.",
+      "research_extension": "Diffusion Policy sections 2.2-2.3 and limitations; ALOHA Unleashed system context.",
+      "teaching_construction": "Explicit forward corruption and reconstruction check; controlled evaluation design.",
+      "evidence_class": "method explanation with bounded empirical attribution"
+    },
+    {
+      "section": "shift",
+      "start": 3293,
+      "end": 3505,
+      "lecture_material": "Covariate shift, learner-induced states and compounding errors.",
+      "research_extension": "DAgger induced-state-distribution framing.",
+      "teaching_construction": "Exact absorbing-error process; first-order expansion, bound and limiting cases.",
+      "evidence_class": "original derivation under stated independence assumptions"
+    },
+    {
+      "section": "corrections",
+      "start": 3505,
+      "end": 4019.76,
+      "lecture_material": "Dataset aggregation and human corrective demonstrations.",
+      "research_extension": "DAgger algorithm and conditional no-regret result; HG-DAgger intervention interface.",
+      "teaching_construction": "Elementary regret averaging implication and intervention-selection caveats.",
+      "evidence_class": "mathematical identity and attributed method"
+    },
+    {
+      "section": "implementation",
+      "start": null,
+      "end": null,
+      "lecture_material": "No reproduced lecture implementation.",
+      "research_extension": "None.",
+      "teaching_construction": "Tested finite weighted-mean, joint-action and absorbing-error diagnostics.",
+      "evidence_class": "original executable construction"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Exercises address the chapter's lecture topics.",
+      "research_extension": "None.",
+      "teaching_construction": "Six worked problems with numeric, proof and evaluation answers.",
+      "evidence_class": "original teaching material"
+    }
+  ],
+  "references": [
+    {
+      "title": "Ross, Gordon and Bagnell (2011), A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+      "supports": "Dataset aggregation, induced state distributions, no-regret reduction with assumptions. Original chapter identity is weaker than the full paper theorem."
+    },
+    {
+      "title": "Chi et al., Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+      "url": "https://arxiv.org/html/2303.04137v5",
+      "supports": "Conditional action denoising, noise prediction training, action sequences and receding horizon; sections 2.2-2.3 and limitations checked."
+    },
+    {
+      "title": "ALOHA Unleashed: A Simple Recipe for Robot Dexterity",
+      "url": "https://arxiv.org/html/2410.13126v1",
+      "supports": "Demonstration collection and diffusion policy as parts of a complete robot system, without importing benchmark percentages."
+    },
+    {
+      "title": "Kelly et al., HG-DAgger: Interactive Imitation Learning with Human Experts",
+      "url": "https://arxiv.org/abs/1810.02890",
+      "supports": "Human-gated control and corrective demonstrations; limitations of simultaneous human labels while learner controls."
+    },
+    {
+      "title": "Ho, Jain and Abbeel (2020), Denoising Diffusion Probabilistic Models",
+      "url": "https://arxiv.org/html/2006.11239v2",
+      "supports": "Forward corruption equation 4 and noise-prediction parameterization, checked in full primary paper."
+    }
+  ],
+  "first_use_symbol_ledger": [
+    {
+      "section": "demonstrations",
+      "symbols": "s,a,S,A,pi_E,D,N,theta,pi_theta,L",
+      "check": "Inputs, actions, expert, dataset, sample count, parameters and loss defined locally."
+    },
+    {
+      "section": "mean",
+      "symbols": "f_theta,A,u,L,mu,sigma^2",
+      "check": "Scalar command, conditional squared objective and conditional mean defined before derivative."
+    },
+    {
+      "section": "distributions",
+      "symbols": "K,z_k,M,w_m,mu_m,sigma_m",
+      "check": "Categories, Gaussian parameters, variance and mixture weights defined with domains."
+    },
+    {
+      "section": "autoregression",
+      "symbols": "d,a_j,Delta",
+      "check": "Action dimension, bin count and width, coordinates and categorical tokens defined."
+    },
+    {
+      "section": "diffusion",
+      "symbols": "k,alpha_bar_k,x_k,epsilon,epsilon_theta",
+      "check": "Noise level, signal fraction, noisy action, random Gaussian noise and learned prediction distinguished."
+    },
+    {
+      "section": "shift",
+      "symbols": "d_t^E,d_t^pi,T,e,C_T",
+      "check": "State distributions, horizon, conditional deviation probability and cost defined before formulas."
+    },
+    {
+      "section": "corrections",
+      "symbols": "i,n,pi_i,ell_i,epsilon_n,g_n",
+      "check": "Round, count, executed policy, own-distribution loss, best fixed candidate and average regret defined before implication."
+    }
+  ],
+  "limitations": [
+    "Local automatic speech recognition can misrecognize terms; slides and primary papers checked mathematical notation.",
+    "First 153 seconds recap earlier concepts; no administrative material reproduced.",
+    "Original finite examples and diagnostics do not train a neural policy or establish physical safety.",
+    "Absorbing-error formula assumes independent constant pre-failure error and permanent failure.",
+    "No-regret behavior is an assumption, not a guarantee for arbitrary neural optimization.",
+    "No benchmark ranking or performance percentage is generalized beyond the cited experiments."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "f26802e9f634428d5b1158b9861580c220c1f84ccba1b9f82999cb25b9d9bad3",
+    "audio_duration": 4024.993375,
+    "segment_count": 136,
+    "last_segment_end": 4019.76
+  },
+  "checks": {
+    "prose_diagnostic_words": 4906,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 106 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full transcript read; all seven substantive sections reviewed for first-use definitions, probability and approximation assumptions, source attribution, and six complete worked exercises."
+  }
+}

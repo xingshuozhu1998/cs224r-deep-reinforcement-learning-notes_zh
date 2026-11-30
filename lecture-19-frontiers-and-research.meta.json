@@ -1,0 +1,219 @@
+{
+  "video_id": "FacJ_1tTSx4",
+  "title": "Frontiers in deep RL and how to de-risk research",
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "6733191a515107a9ee6d52af336adb1fc1ecc3026854e474ef396a26d8dee3e7",
+    "audio_duration": 4248.7466875,
+    "segment_count": 150,
+    "last_segment_end": 4243.63
+  },
+  "transcription_model": "Systran/faster-whisper-small.en",
+  "audio_duration_seconds": 4249.0,
+  "source_uncertainties": [
+    "Lecture presents selected open problems rather than an exhaustive field taxonomy.",
+    "Claims about preference failure, calibration and human-AI performance are bounded to cited studies.",
+    "Formal research-allocation score is an original teaching model, not a prescription from the recording.",
+    "Safety guarantees are explicitly limited to their modeled assumptions and coverage."
+  ],
+  "sections": [
+    {
+      "section": "A measurable reward can still optimize the wrong future",
+      "start": 61.7,
+      "end": 443.6,
+      "lecture_material": "Non-rewarding and unverifiable domains.",
+      "research_extension": "Primary sycophancy evidence integrated.",
+      "teaching_construction": "Multi-objective shirt-folding reward audit.",
+      "evidence_class": "source-grounded structure with explicit qualification"
+    },
+    {
+      "section": "Prior data help only where they cover the decisions learning will make",
+      "start": 443.6,
+      "end": 671.8,
+      "lecture_material": "Pretrained weights, replay data, and limits of prior behavior.",
+      "research_extension": "SPIBB primary source integrated.",
+      "teaching_construction": "Occupancy-support curriculum.",
+      "evidence_class": "source-grounded with research extension"
+    },
+    {
+      "section": "A video world model must be causally useful, not merely plausible",
+      "start": 671.8,
+      "end": 873.0,
+      "lecture_material": "Video world models and physical inaccuracy.",
+      "research_extension": "Action-intervention evaluation.",
+      "teaching_construction": "Shirt-grasp counterfactual test.",
+      "evidence_class": "source-grounded with original evaluation"
+    },
+    {
+      "section": "Scale changes the data-collection schedule and horizon problem",
+      "start": 873.0,
+      "end": 1166.9,
+      "lecture_material": "Long horizons, values and batch-online data.",
+      "research_extension": "Four-axis scaling audit.",
+      "teaching_construction": "Value-ranking claim boundary.",
+      "evidence_class": "source-grounded synthesis"
+    },
+    {
+      "section": "Open-world safety needs layered evidence and guarded exploration",
+      "start": 1166.9,
+      "end": 1427.5,
+      "lecture_material": "Safety limitations and learning without incident data.",
+      "research_extension": "SPIBB and constrained-risk framing.",
+      "teaching_construction": "Guarded folding curriculum.",
+      "evidence_class": "source-grounded with formal extension"
+    },
+    {
+      "section": "Human-AI performance depends on communicating uncertainty",
+      "start": 1427.5,
+      "end": 1739.1,
+      "lecture_material": "Hallucination, calibration and human-AI systems.",
+      "research_extension": "Calibration metrics integrated.",
+      "teaching_construction": "Decision-relevant interface test.",
+      "evidence_class": "source-grounded with explicit qualification"
+    },
+    {
+      "section": "RL evaluation is an occupancy-distribution problem",
+      "start": 1739.1,
+      "end": 1930.0,
+      "lecture_material": "No reliable universal offline metric and generalist evaluation.",
+      "research_extension": "Importance-sampling assumptions.",
+      "teaching_construction": "Stratified garment evaluation.",
+      "evidence_class": "source-grounded with derivation"
+    },
+    {
+      "section": "Research is sequential decision-making under uncertainty",
+      "start": 2315.8,
+      "end": 3804.8,
+      "lecture_material": "Problem choice, core unknowns, iteration, debugging and pivoting.",
+      "research_extension": "Information-value framing.",
+      "teaching_construction": "Executable pilot-ranking model.",
+      "evidence_class": "source-grounded with original formal model"
+    },
+    {
+      "section": "A result has research impact only when its evidence can be inspected",
+      "start": 3804.8,
+      "end": 4234.8,
+      "lecture_material": "Sharing work, mentorship and closing advice.",
+      "research_extension": "Exploratory-confirmatory split.",
+      "teaching_construction": "Evidence-transfer checklist.",
+      "evidence_class": "source-grounded synthesis"
+    },
+    {
+      "section": "Exercises and limits",
+      "start": null,
+      "end": null,
+      "lecture_material": "No additional recording span claimed.",
+      "research_extension": "Primary evidence synthesized.",
+      "teaching_construction": "Six original worked exercises.",
+      "evidence_class": "original teaching construction"
+    }
+  ],
+  "references": [
+    {
+      "title": "CS224R lecture 18 recording",
+      "url": "https://www.youtube.com/watch?v=FacJ_1tTSx4",
+      "supports": "Delivered topic order and research guidance."
+    },
+    {
+      "title": "CS224R lecture 18 slides",
+      "url": "https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research.pdf",
+      "supports": "Frontier taxonomy and cited examples."
+    },
+    {
+      "title": "Towards Understanding Sycophancy in Language Models",
+      "url": "https://arxiv.org/abs/2310.13548",
+      "supports": "Preference models can favor sycophantic responses over truthful ones in studied settings."
+    },
+    {
+      "title": "Just Ask for Calibration",
+      "url": "https://arxiv.org/abs/2305.14975",
+      "supports": "Verbalized confidence and calibration evaluation."
+    },
+    {
+      "title": "Safe Policy Improvement with Baseline Bootstrapping",
+      "url": "https://proceedings.mlr.press/v97/laroche19a.html",
+      "supports": "Baseline reversion under uncertainty and bounded safe-improvement setting."
+    }
+  ],
+  "symbol_ledger": [
+    {
+      "symbol": "tau,s_t,a_t,T,U,r_w,w_i",
+      "first_section": "opening",
+      "definition": "Trajectory, state, action, horizon, latent utility, proxy reward and weights."
+    },
+    {
+      "symbol": "theta,sigma",
+      "first_section": "reward",
+      "definition": "Learned reward parameters and logistic preference link."
+    },
+    {
+      "symbol": "d_beta,d_pi",
+      "first_section": "prior",
+      "definition": "Behavior and target state-action occupancy distributions."
+    },
+    {
+      "symbol": "phi,h,o_t",
+      "first_section": "world",
+      "definition": "World-model parameters, prediction horizon and observation."
+    },
+    {
+      "symbol": "c,C,alpha,gamma",
+      "first_section": "safety",
+      "definition": "Safety cost, budget, chance tolerance and discount."
+    },
+    {
+      "symbol": "q,Y,H,b,e,I,S",
+      "first_section": "calibration",
+      "definition": "Confidence, outcome, hypotheses, belief, experiment, mutual information and priority score."
+    }
+  ],
+  "checks": {
+    "prose_diagnostic_words": 2717,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 44 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": "[('two-strategy conditioning', 0.7), ('full robot data collection', 0.045), ('simulator rewrite', 0.044)]\n"
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "editorial_review": "Full recording and primary references reviewed by chapter author; research scope, experimental controls, uncertainty boundaries and six worked solutions checked during integration.",
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json"
+  },
+  "number": 19,
+  "editorial_status": "reviewed chapter; source and numerical checks passed"
+}

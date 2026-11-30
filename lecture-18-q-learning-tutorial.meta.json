@@ -1,0 +1,205 @@
+{
+  "video_id": "07MQNMcxhZU",
+  "title": "Q-learning from Bellman equations to stable function approximation",
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "cb3f8420f69bfb50b8bee3deca25080605e9c12133f048dbddf8552ad3ca67de",
+    "audio_duration": 3038.6773125,
+    "segment_count": 105,
+    "last_segment_end": 3033.49
+  },
+  "transcription_model": "Systran/faster-whisper-small.en",
+  "audio_duration_seconds": 3039.0,
+  "source_uncertainties": [
+    "ASR repeatedly renders Bellman, Q, gradient and Polyak incorrectly; corrected against official tutorial slides.",
+    "Monte Carlo unbiasedness is qualified by behavior policy, truncation and observation assumptions.",
+    "Double estimators reduce selection-evaluation coupling but do not guarantee independent errors.",
+    "Recording ends during ensemble discussion; unrecorded DQN/SAC walkthrough slides are not reconstructed."
+  ],
+  "sections": [
+    {
+      "section": "Values condition future return on different information",
+      "start": 58.88,
+      "end": 285.71,
+      "lecture_material": "MDP, return, value, Q and advantage notation.",
+      "research_extension": "Expectation identities completed.",
+      "teaching_construction": "Persistent grid model.",
+      "evidence_class": "source-grounded with derivation"
+    },
+    {
+      "section": "The Bellman optimality operator propagates terminal information",
+      "start": 285.71,
+      "end": 421.14,
+      "lecture_material": "Bellman equation and tabular fitted Q iteration.",
+      "research_extension": "Contraction proof supplied.",
+      "teaching_construction": "Terminal-mask formulation.",
+      "evidence_class": "source-grounded with formal completion"
+    },
+    {
+      "section": "A complete tabular calculation is the first debugging oracle",
+      "start": 421.14,
+      "end": 1076.5,
+      "lecture_material": "Grid propagation, optimal values, policy and advantage.",
+      "research_extension": "No external extension.",
+      "teaching_construction": "Executable exact grid and off-by-one check.",
+      "evidence_class": "source-grounded with tested code"
+    },
+    {
+      "section": "Function approximation replaces enumeration with generalization",
+      "start": 1076.5,
+      "end": 1262.14,
+      "lecture_material": "Tabular limits and discrete/continuous critic parameterizations.",
+      "research_extension": "DQN primary formulation integrated.",
+      "teaching_construction": "Shape and action-max distinctions.",
+      "evidence_class": "source-grounded with explicit qualification"
+    },
+    {
+      "section": "TD and Monte Carlo exchange bias, variance, and stitching",
+      "start": 1262.14,
+      "end": 1980.0,
+      "lecture_material": "Regression targets, TD/MC/n-step tradeoffs and stitching.",
+      "research_extension": "Return assumptions qualified.",
+      "teaching_construction": "Truncated-grid example.",
+      "evidence_class": "source-grounded with derivation"
+    },
+    {
+      "section": "Semi-gradients break a destructive moving-target feedback loop",
+      "start": 1980.0,
+      "end": 2402.77,
+      "lecture_material": "Stop-gradient, target networks, clipping and Huber loss.",
+      "research_extension": "DQN stabilization context.",
+      "teaching_construction": "Explicit gradient and convention boundary.",
+      "evidence_class": "source-grounded with formal completion"
+    },
+    {
+      "section": "Replay changes correlation, reuse, and the training distribution",
+      "start": 2402.83,
+      "end": 2572.3,
+      "lecture_material": "Replay buffers and temporal correlation.",
+      "research_extension": "Sampling-policy consequences.",
+      "teaching_construction": "Recurrent replay qualification.",
+      "evidence_class": "source-grounded with explicit qualification"
+    },
+    {
+      "section": "Maximization converts zero-mean critic noise into positive bias",
+      "start": 2572.3,
+      "end": 3033.49,
+      "lecture_material": "Overestimation, double Q learning and ensembles.",
+      "research_extension": "Primary Double DQN evidence integrated.",
+      "teaching_construction": "Exact two-action bias example.",
+      "evidence_class": "source-grounded with numerical derivation"
+    },
+    {
+      "section": "Diagnostics, exercises and limitations",
+      "start": null,
+      "end": null,
+      "lecture_material": "No additional recording span claimed.",
+      "research_extension": "Evaluation synthesis.",
+      "teaching_construction": "Diagnostics and six original worked exercises.",
+      "evidence_class": "original teaching construction"
+    }
+  ],
+  "references": [
+    {
+      "title": "CS224R Q-learning tutorial recording",
+      "url": "https://www.youtube.com/watch?v=07MQNMcxhZU",
+      "supports": "Delivered topic order and tutorial explanations."
+    },
+    {
+      "title": "CS224R Q-learning tutorial slides",
+      "url": "https://cs224r.stanford.edu/slides/section_q_learning_tutorial.pdf",
+      "supports": "Equations, grid illustrations and stabilization taxonomy."
+    },
+    {
+      "title": "Playing Atari with Deep Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1312.5602",
+      "supports": "Replay and target-network DQN formulation."
+    },
+    {
+      "title": "Deep Reinforcement Learning with Double Q-learning",
+      "url": "https://arxiv.org/abs/1509.06461",
+      "supports": "Overestimation analysis and Double DQN."
+    }
+  ],
+  "symbol_ledger": [
+    {
+      "symbol": "S,A,P,r,rho_0,gamma,pi,G_t",
+      "first_section": "mdp",
+      "definition": "MDP elements, policy and discounted return."
+    },
+    {
+      "symbol": "V^pi,Q^pi,A^pi,Q*",
+      "first_section": "mdp",
+      "definition": "State value, action value, advantage and optimal action value."
+    },
+    {
+      "symbol": "T,Q_k,d",
+      "first_section": "bellman",
+      "definition": "Bellman optimality operator, iterate and terminal indicator."
+    },
+    {
+      "symbol": "theta,bar_theta,y,L",
+      "first_section": "function",
+      "definition": "Online/target critic parameters, TD target and regression loss."
+    },
+    {
+      "symbol": "n,eta,delta",
+      "first_section": "returns",
+      "definition": "Return horizon, target-update fraction and Huber threshold."
+    },
+    {
+      "symbol": "epsilon_a",
+      "first_section": "overestimate",
+      "definition": "Actionwise critic estimation error."
+    }
+  ],
+  "checks": {
+    "prose_diagnostic_words": 2920,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 83 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": "0.7290000000000001\n"
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "editorial_review": "Full recording and tutorial slides reviewed by chapter author; exact grid values, Bellman contraction, targets, Double Q and six solved exercises checked during integration.",
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json"
+  },
+  "number": 18,
+  "editorial_status": "reviewed chapter; source and numerical checks passed"
+}

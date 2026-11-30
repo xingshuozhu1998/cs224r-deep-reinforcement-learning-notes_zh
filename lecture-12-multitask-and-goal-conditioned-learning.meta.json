@@ -1,0 +1,193 @@
+{
+  "title": "Multitask and goal-conditioned learning: reuse experience without rewriting reality",
+  "number": 12,
+  "video_id": "qNdsI_4AQJw",
+  "source_type": "locally generated automatic speech recognition",
+  "editorial_status": "reviewed chapter; source and numerical checks passed",
+  "sections": [
+    {
+      "section": "rollouts",
+      "start": 5,
+      "end": 697,
+      "lecture_material": "Short model rollouts branched from real data",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "tradeoff",
+      "start": 697,
+      "end": 964,
+      "lecture_material": "Reward models, compute and data mixtures",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "when",
+      "start": 964,
+      "end": 1631,
+      "lecture_material": "Model-based tradeoffs and alternative predictive conditionals",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "tasks",
+      "start": 1631,
+      "end": 2252,
+      "lecture_material": "Multitask motivation and MDP definition",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "conditioning",
+      "start": 2252,
+      "end": 2703,
+      "lecture_material": "Task identifiers and augmented MDP",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "balance",
+      "start": 2703,
+      "end": 3459,
+      "lecture_material": "Multitask imitation, stratification, multimodal architectures and examples",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "relabel",
+      "start": 3459,
+      "end": 3853,
+      "lecture_material": "Multitask RL and shared transition relabeling",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "hindsight",
+      "start": 3853,
+      "end": 4090,
+      "lecture_material": "Relabeling assumptions; goal extension from the final discussion",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "probability",
+      "start": 4090,
+      "end": 4218.83,
+      "lecture_material": "Off-policy requirement, corrected behavior denominator and goal rewards",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "lab",
+      "start": null,
+      "end": null,
+      "lecture_material": "Original numerical contract",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    },
+    {
+      "section": "exercises",
+      "start": null,
+      "end": null,
+      "lecture_material": "Six solved original exercises",
+      "research_extension": "Verified MBPO, HER, UVFA and BC-Z primary sources; mathematical diagnostics are original.",
+      "teaching_construction": "Mixture bias, stratified variance, terminal relabeling, behavior weighting and stochastic-selection counterexample.",
+      "evidence_class": "recording plus original mathematical development"
+    }
+  ],
+  "references": [
+    {
+      "title": "When to Trust Your Model: Model-Based Policy Optimization",
+      "url": "https://arxiv.org/abs/1906.08253",
+      "supports": "Short branched model rollouts and model-error tradeoffs."
+    },
+    {
+      "title": "Universal Value Function Approximators",
+      "url": "https://proceedings.mlr.press/v37/schaul15.html",
+      "supports": "Task- and goal-conditioned value representations."
+    },
+    {
+      "title": "Hindsight Experience Replay",
+      "url": "https://arxiv.org/abs/1707.01495",
+      "supports": "Achieved-goal relabeling and recomputation of goal-dependent targets."
+    },
+    {
+      "title": "BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning",
+      "url": "https://proceedings.mlr.press/v164/jang22a.html",
+      "supports": "Language and video task representations for robotic imitation."
+    }
+  ],
+  "limitations": [
+    "Full recording read; ASR is not publisher captions.",
+    "Detailed HER future-goal strategy and examples extend the brief recorded goal discussion.",
+    "Relabeling does not change the actual behavior-policy denominator; recorded reversal is corrected.",
+    "Shared dynamics alone do not eliminate stochastic outcome-selection bias.",
+    "Truncated model rollouts are distinguished from genuine termination.",
+    "Goal-dependent rewards and terminal flags must both be recomputed.",
+    "Shared task representation does not guarantee positive transfer or arbitrary task generalization."
+  ],
+  "transcript_provenance": {
+    "provenance": "local machine transcription; not publisher captions",
+    "model": "Systran/faster-whisper-small.en",
+    "language": "en",
+    "audio_sha256": "ce7faa95312cf80b4e35ea5baa3d980987c5a621ec3cf850be3d0f2fb7e17350",
+    "audio_duration": 4229.312,
+    "segment_count": 142,
+    "last_segment_end": 4218.83
+  },
+  "checks": {
+    "prose_diagnostic_words": 3543,
+    "checks": [
+      {
+        "check": "checktex.py",
+        "exit_code": 0,
+        "output": "[checktex] <chapter>: 55 math segment(s), 0 issue(s)\n"
+      },
+      {
+        "check": "checklt.py",
+        "exit_code": 0,
+        "output": "[checklt] <chapter>: 0 math segment(s) with raw < or >\n"
+      },
+      {
+        "check": "check_code.py",
+        "exit_code": 0,
+        "output": "[check_code] <chapter>: 1 Python code block(s) checked (pycodestyle); 0 issue(s).\n"
+      },
+      {
+        "check": "check_prose.py",
+        "exit_code": 0,
+        "output": "[check_prose] <chapter>: 0 advisory prose flag(s)\n  (advisory \u2014 verify each; then read every paragraph aloud, generator-script prose included)\n"
+      },
+      {
+        "check": "check_proofs.py",
+        "exit_code": 0,
+        "output": "[check_proofs] <chapter>: 0 asserted proposition(s) (no adjacent .proof)\n  every proposition/theorem/lemma is proved. (Still eyeball boxed .keyresult siblings \u2014 an unproved sibling law is a judgement call this can't see.)\n"
+      },
+      {
+        "check": "check_svg.py",
+        "exit_code": 0,
+        "output": "[check_svg] <chapter>: 0 hard issue(s), 0 advisory\n"
+      },
+      {
+        "check": "embedded_python_1",
+        "exit_code": 0,
+        "output": ""
+      }
+    ],
+    "math_and_code_check_method": "Private content-only copy normalized equivalent delimiters and code tags for legacy validators; published HTML unchanged",
+    "lab_test_groups_passed": 43,
+    "embedded_python_blocks_passed": 1,
+    "reader_status": "Offline desktop and narrow MathJax, navigation and controls passed; see reader-validation.json",
+    "editorial_review": "Full recording read; model horizon versus task horizon, task aggregation, sampling weights, terminal relabeling, corrected behavior denominator and stochastic hindsight counterexample checked."
+  }
+}
